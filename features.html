@@ -220,7 +220,7 @@
     <div class="wrap row">
       <p class="label">watch</p>
       <div class="body">
-        <h2 id="g-watch" class="s-title">Hear about a failure the moment it happens</h2>
+        <h2 id="g-watch" class="s-title">See it the moment it happens</h2>
         <ul class="flist">
           <li id="watch">
             <h3>Watch rules</h3>
@@ -229,6 +229,16 @@
               <dt>open it</dt><dd>Tools, Watch. From a request's menu: Watch requests like this.</dd>
               <dt>checked</dt><dd>9 unit tests; real requests through a running copy raised exactly the expected alerts; clicked through in a headless browser.</dd>
               <dt>needs the Mac</dt><dd>A macOS notification when the window is in the background. Today alerts show only inside the app.</dd>
+            </dl>
+          </li>
+          <li id="streaming">
+            <h3>Streaming viewer</h3>
+            <p class="what">Server-Sent Events and newline-delimited JSON reach the app as they arrive, not after the server closes the stream. The Stream tab shows them one row per event while they come in (event, id, data, when it arrived), with a filter, a switch to follow new events, and JSON that opens with a click. Other chunked responses can be streamed too, and how much of each stream netlens keeps is a setting; the app always gets all of it.</p>
+            <dl>
+              <dt>open it</dt><dd>The Stream tab of a streamed request; Tools, Streaming for the settings.</dd>
+              <dt>checked</dt><dd>11 tests, including a first event delivered while the server was still sending. curl through a running copy received events 300&nbsp;ms apart as the server sent them. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Streams over decrypted HTTPS and compressed event streams, which are passed through live but shown only once they end.</dd>
+              <dt>good to know</dt><dd>Event streams stream from the start; other chunked responses only when switched on, because tools that change a response body skip a body that is never whole. 8&nbsp;MB of each stream is kept by default.</dd>
             </dl>
           </li>
         </ul>

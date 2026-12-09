@@ -220,6 +220,15 @@
               <dt>good to know</dt><dd>It scans only when you open it, never the traffic as it passes. Bodies over 2 MB and binary bodies are not read, and the report says so. Requests to this machine are not flagged for plain HTTP.</dd>
             </dl>
           </li>
+          <li id="tls">
+            <h3>TLS inspector</h3>
+            <p class="what">For every HTTPS server netlens has connected to: the certificate chain the real server sent, whether it is trusted and, if not, why in plain words, the TLS version, and how many days are left before it expires, with a warning when that is soon or past. Check a server connects once and also shows the cipher and HTTP version it picks. Apps that refused netlens's own certificate, because they do not trust its root yet or pin their own, are listed with what the app said, and decrypting can be stopped for that host after a confirmation. HTTPS requests and refused connections get a TLS tab.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, TLS inspector; or the TLS tab of an HTTPS request.</dd>
+              <dt>checked</dt><dd>10 unit tests, including real TLS 1.3 handshakes with loopback servers. Through a running copy, a self-signed server was recorded as not trusted with the reason, curl refusing netlens's certificate was listed with its alert, and a check reported TLS 1.3. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Real internet servers, chains with intermediate certificates from a live server, and a real app that pins its certificate.</dd>
+              <dt>good to know</dt><dd>A certificate is flagged from 21 days before it expires. Servers are recorded from netlens's own connections, so a reused connection adds nothing new; the last 1000 servers are kept.</dd>
+            </dl>
         </ul>
       </div>
     </div>

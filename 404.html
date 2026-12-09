@@ -6,10 +6,19 @@
 <title>Not found, netlens</title>
 <meta name="description" content="This page does not exist.">
 <meta name="color-scheme" content="dark light">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/icon-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="index.html"><img src="img/icon-small.svg" alt="" width="22" height="22">netlens<span>/macOS</span></a>
+  </div>
+</header>
 <main id="main">
   <section class="s lost" aria-labelledby="t-lost">
     <div class="wrap row">
@@ -30,8 +39,9 @@
     var m = location.pathname.match(/^\/netlens-site\//);
     var root = m ? '/netlens-site/' : '/';
     if (location.protocol !== 'file:') {
-      document.getElementById('home').href = root;
-      document.querySelectorAll('link[href$=".css"], link[rel="icon"]').forEach(function (l) {
+      document.querySelectorAll('a[href="index.html"]').forEach(function (a) { a.href = root; });
+      document.querySelectorAll('img[src^="img/"]').forEach(function (i) { i.src = root + i.getAttribute('src'); });
+      document.querySelectorAll('link[href$=".css"], link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function (l) {
         l.href = root + l.getAttribute('href');
       });
     }

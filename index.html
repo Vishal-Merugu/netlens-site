@@ -8,7 +8,20 @@
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="netlens">
+<meta property="og:title" content="netlens, an HTTP(S) debugging proxy for macOS">
+<meta property="og:description" content="netlens lists every request the apps on your Mac make, with headers, bodies and timing, and decrypts HTTPS on your own machine. In development; no download yet.">
+<meta property="og:url" content="https://vishal-merugu.github.io/netlens-site/">
+<meta property="og:image" content="https://vishal-merugu.github.io/netlens-site/img/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The netlens icon and name, with the headline: Read what your apps send, and what comes back.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vishal-merugu.github.io/netlens-site/img/social.png">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="img/icon-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +29,7 @@
 
 <header class="top">
   <div class="wrap row">
-    <a class="brand" href="index.html">netlens<span>/macOS</span></a>
+    <a class="brand" href="index.html"><img src="img/icon-small.svg" alt="" width="22" height="22">netlens<span>/macOS</span></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#work">What it does</a></li>
@@ -259,9 +272,12 @@
 
   <section class="s" id="status" aria-labelledby="t-status">
     <div class="wrap row">
-      <p class="label">Status</p>
+      <div class="label app">
+        <p>Status</p>
+        <img src="img/icon.svg" alt="The netlens app icon: a magnifying glass over two arrows, one going out and one coming back." width="128" height="128" loading="lazy">
+      </div>
       <div class="body">
-        <div class="s-head"><h2 id="t-status">Where netlens stands.</h2></div>
+        <div class="s-head"><h2 id="t-status">Where netlens stands.</h2><p>A Mac app with its own window, not a browser extension or a website.</p></div>
         <dl class="facts">
           <dt>download</dt><dd><p>None yet. netlens is being built, and it will be offered here when it is ready.</p></dd>
           <dt>price</dt><dd><p>Not decided yet. The plans will be shown here, exactly as written, once they are.</p></dd>
@@ -277,7 +293,7 @@
 
 <footer class="foot">
   <div class="wrap row">
-    <span>netlens</span>
+    <a class="brand" href="index.html"><img src="img/icon-small.svg" alt="" width="20" height="20">netlens</a>
     <span>Screenshots and values come from made-up traffic to a local test server (api.shop.test), sent through a running copy of netlens.</span>
     <a href="#main">Back to top</a>
   </div>

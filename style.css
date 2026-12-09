@@ -106,7 +106,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; }
 .brand span { color: var(--muted); }
 .top nav { grid-column: 4 / 13; }
 .top ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; font-size: .875rem; }
-.top nav a { color: var(--ink-2); text-decoration: none; }
+.top nav a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
 .top nav a:hover, .top nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
 .top nav .end { margin-left: auto; color: var(--muted); font: .75rem/1.6 var(--mono); }
 
@@ -201,6 +201,17 @@ figure { margin: 0; }
 .facts dd p { margin: 0; }
 .facts dd .sub { color: var(--muted); font-size: .9375rem; }
 
+/* ---------- plans ---------- */
+.plans { border-bottom: 1px solid var(--rule); max-width: 52em; }
+.plan { display: grid; grid-template-columns: 6rem 13rem minmax(0, 1fr); column-gap: var(--gutter); border-top: 1px solid var(--rule); padding: 18px 0 20px; }
+.plan h3 { font: 500 .75rem/2.6 var(--mono); color: var(--muted); text-transform: lowercase; }
+.plan .price { margin: 0; }
+.plan .price b { display: block; font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+.plan .price span { display: block; font: .75rem/1.5 var(--mono); color: var(--muted); margin-top: 4px; max-width: 14rem; }
+.plan .incl p { margin: 0; color: var(--ink-2); font-size: .9375rem; }
+.plan .incl .for { color: var(--ink); font-size: 1rem; margin-bottom: 4px; }
+.plans-note { margin-top: 14px; font: .75rem/1.6 var(--mono); color: var(--muted); }
+
 /* ---------- full list ---------- */
 .flist { margin: 0; padding: 0; list-style: none; }
 .flist > li { border-top: 1px solid var(--rule); padding: 22px 0 24px; }
@@ -242,6 +253,8 @@ figure { margin: 0; }
   .bleed { margin-right: 0; }
   .also { grid-template-columns: minmax(0, 1fr); }
   .also { row-gap: 20px; }
+  .plan { grid-template-columns: 5rem minmax(0, 1fr); row-gap: 10px; }
+  .plan .incl { grid-column: 2; }
   .foot .row > * { grid-column: 1 / -1 !important; text-align: left !important; margin-bottom: 6px; }
 }
 @media (max-width: 560px) {
@@ -253,6 +266,10 @@ figure { margin: 0; }
   .facts { grid-template-columns: minmax(0, 1fr); }
   .facts dd { border-top: 0; padding-top: 0; }
   .facts dt { padding-bottom: 2px; }
+  .plan { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .plan .incl { grid-column: 1; }
+  .top nav .wide { display: none; }
+  .plan h3 { line-height: 1.6; }
   .top ul { gap: 14px; font-size: .8125rem; }
 }
 

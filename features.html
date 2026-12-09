@@ -135,6 +135,16 @@
               <dt>checked</dt><dd>12 unit tests, including 10,000 requests in well under a second; clicked through in a headless browser.</dd>
             </dl>
           </li>
+          <li id="timing">
+            <h3>Timing waterfall</h3>
+            <p class="what">Every request shows where its time went: netlens's own tools, the DNS lookup, opening the connection, the TLS handshake, waiting for the server and downloading, with plain notes such as "sent on a connection that was already open". The Timeline tool draws every listed request on one time axis, each bar split into those phases; click a bar to open the request.</p>
+            <dl>
+              <dt>open it</dt><dd>The Timing tab of a request; Tools, Timeline.</dd>
+              <dt>checked</dt><dd>11 tests, including timed requests to loopback servers over plain HTTP and HTTPS. Through a running copy, a server that waited 250 ms read as about 251 ms of waiting, and a reused connection showed as reused. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>HTTPS to a real internet server through a running copy.</dd>
+              <dt>good to know</dt><dd>Tunnels that are not decrypted, imports and WebSocket upgrades have no timings, and say so.</dd>
+            </dl>
+          </li>
           <li id="load-test">
             <h3>Mini load test</h3>
             <p class="what">Sends one captured request many times at once and shows how the server holds up: requests per second, response time percentiles, a histogram of how many answered how fast, status counts and connection errors in plain words. Stop it at any time.</p>
@@ -177,6 +187,15 @@
             <dl>
               <dt>open it</dt><dd>Tools, the command palette, or the Auth tab on a request.</dd>
               <dt>checked</dt><dd>30 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+          <li id="scan">
+            <h3>Security and privacy scan</h3>
+            <p class="what">Lists what the captured traffic gives away and where it is weak. Sensitive data: passwords, tokens, keys, card numbers, personal ID numbers, phone numbers and e-mail addresses in headers, cookies, URLs and bodies. Security issues: secrets sent over plain HTTP or put in URLs, cookies without Secure, HttpOnly or SameSite, HTTPS pages without the usual protective headers, and CORS that trusts any site with your cookies. Each line shows a harmless hint of the value, can show just its requests, and can be dismissed.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Security scan.</dd>
+              <dt>checked</dt><dd>16 unit tests; real requests through a running copy, every redacted export format searched for the secrets; clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>It scans only when you open it, never the traffic as it passes. Bodies over 2 MB and binary bodies are not read, and the report says so. Requests to this machine are not flagged for plain HTTP.</dd>
             </dl>
           </li>
         </ul>
@@ -265,6 +284,15 @@
               <dt>open it</dt><dd>Tools, Bug report.</dd>
               <dt>checked</dt><dd>22 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
               <dt>needs the Mac</dt><dd>Copying the report and saving it to Downloads from the real window.</dd>
+            </dl>
+          </li>
+          <li id="collections">
+            <h3>Collections and environments</h3>
+            <p class="what">Save the requests you send often in named collections and write <code>{{variables}}</code> in the URL, headers and body. Take values from one answer for the next (a login token, an id), add checks on each answer, and run the whole collection as a test with a report. Environments such as Local or Staging hold the variables for one server; pick the active one above the collections.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Collections. From a request's menu: Save to collection.</dd>
+              <dt>checked</dt><dd>11 unit tests. Through a running copy, a run of three chained requests reported 2 passed and 1 failed, as written. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Requests sent by a run appear in the list and go through every other tool. A missing variable stops that request with a sentence instead of sending <code>{{name}}</code>. Variable values are stored as plain text on your Mac; secret ones are only hidden in reports.</dd>
             </dl>
           </li>
         </ul>

@@ -3,13 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>netlens</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #14161a; color: #e6e8eb; font: 16px/1.5 -apple-system, system-ui, sans-serif; }
-  main { text-align: center; padding: 24px; }
-  h1 { font-size: 28px; margin: 0 0 8px; }
-  p { margin: 0; color: #9aa3ad; }
-</style>
+<title>netlens, a debugging proxy for macOS</title>
+<meta name="description" content="netlens lists every HTTP and HTTPS request your Mac sends, with headers, bodies and timing, decrypted on your own machine. In development; no download yet.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 </head>
-<body><main><h1>netlens</h1><p>An HTTP(S) debugging proxy for macOS. This page is being built.</p></main></body>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="grid top-row">
+    <a class="brand" href="index.html">netlens</a>
+    <nav class="top-nav" aria-label="Pages">
+      <a href="features.html">Features</a>
+      <a href="#status">Status</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="intro" aria-labelledby="title">
+    <div class="grid">
+      <div class="rail mono">
+        <p>HTTP(S) debugging proxy<br> for macOS</p>
+        <p class="rail-quiet">In development.<br> No download yet.</p>
+      </div>
+      <div class="body">
+        <h1 id="title">Every request your Mac sends, and exactly what came back.</h1>
+        <p class="lede">netlens sits between your apps and the network. Each request is listed as it happens, with its status, headers, bodies and timing. HTTPS is decrypted on your own machine, with a certificate netlens makes there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="specimen" aria-labelledby="specimen-title">
+    <div class="grid">
+      <div class="rail mono">
+        <h2 id="specimen-title" class="rail-title">One request</h2>
+        <p>As netlens shows it, from test traffic: an app retrying a checkout that keeps failing. Request 6 of 6 in its session.</p>
+      </div>
+      <div class="body">
+        <div class="exchange" role="group" aria-label="A captured request and its response">
+          <div class="exchange-head mono">
+            <span class="m">POST</span>
+            <span class="s err">500</span>
+            <span class="url">http://api.shop.test/v1/checkout</span>
+            <span class="meta">373 ms · node</span>
+          </div>
+          <div class="exchange-cols">
+            <div class="pane">
+              <h3 class="pane-title">Request</h3>
+              <table class="headers mono">
+                <tbody>
+                  <tr><th scope="row">host</th><td>api.shop.test</td></tr>
+                  <tr><th scope="row">user-agent</th><td>shop-web/0.9 node</td></tr>
+                  <tr><th scope="row">accept</th><td>application/json</td></tr>
+                  <tr><th scope="row">content-type</th><td>application/json</td></tr>
+                  <tr><th scope="row">content-length</th><td>46</td></tr>
+                  <tr><th scope="row">authorization</th><td class="long">Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3JfMjA0MSIsInNjb3BlIjoib3JkZXJzIn0.test-signature</td></tr>
+                </tbody>
+              </table>
+              <pre class="body-text mono">{"cart":"crt_77a1","payment":"card_test_4242"}</pre>
+            </div>
+            <div class="pane">
+              <h3 class="pane-title">Response <span class="err mono">500</span></h3>
+              <table class="headers mono">
+                <tbody>
+                  <tr><th scope="row">server</th><td>BaseHTTP/0.6 Python/3.13.18</td></tr>
+                  <tr><th scope="row">date</th><td>Wed, 09 Dec 2026 23:02:18 GMT</td></tr>
+                  <tr><th scope="row">content-type</th><td>application/json</td></tr>
+                  <tr><th scope="row">x-request-id</th><td><mark>req_9b2f41d3</mark></td></tr>
+                  <tr><th scope="row">content-length</th><td>120</td></tr>
+                </tbody>
+              </table>
+<pre class="body-text mono">{
+ "error": "payment_provider_timeout",
+ "message": "Upstream did not answer in 300 ms",
+ "request_id": "req_9b2f41d3"
+}</pre>
+            </div>
+          </div>
+        </div>
+
+        <figure class="strip" aria-labelledby="strip-cap">
+          <figcaption id="strip-cap" class="strip-cap"><span>The session it came from, saved as <q>Checkout fails on retry</q></span><span class="mono">2.5 s</span></figcaption>
+          <ol class="strip-rows mono">
+            <li><span class="r-id">1</span><span class="r-name">POST /oauth/token</span><span class="r-track"><span class="bar ok" style="--l:0%;--w:3.68%"></span></span><span class="r-ms">92 ms</span></li>
+            <li><span class="r-id">2</span><span class="r-name">GET /v1/me</span><span class="r-track"><span class="bar ok" style="--l:3.88%;--w:1.08%"></span></span><span class="r-ms">27 ms</span></li>
+            <li><span class="r-id">3</span><span class="r-name">GET /v1/catalog</span><span class="r-track"><span class="bar ok" style="--l:5.08%;--w:7.6%"></span></span><span class="r-ms">190 ms</span></li>
+            <li><span class="r-id">4</span><span class="r-name">POST /v1/cart/items</span><span class="r-track"><span class="bar ok" style="--l:12.76%;--w:6%"></span></span><span class="r-ms">150 ms</span></li>
+            <li><span class="r-id">5</span><span class="r-name">POST /v1/checkout <b class="err">500</b></span><span class="r-track"><span class="bar err" style="--l:34.84%;--w:17.72%"></span></span><span class="r-ms">443 ms</span></li>
+            <li class="is-current"><span class="r-id">6</span><span class="r-name">POST /v1/checkout <b class="err">500</b></span><span class="r-track"><span class="bar err" style="--l:84.72%;--w:14.92%"></span></span><span class="r-ms">373 ms</span></li>
+          </ol>
+          <div class="strip-axis mono" aria-hidden="true"><span></span><span></span><span class="axis-track"><span style="--l:0%">0</span><span style="--l:20%">0.5</span><span style="--l:40%">1.0</span><span style="--l:60%">1.5</span><span style="--l:80%">2.0</span><span style="--l:100%">2.5 s</span></span><span></span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="listing" aria-labelledby="listing-title">
+    <div class="grid">
+      <figure class="bleed">
+        <img src="img/list.png" width="2880" height="1130" loading="lazy" decoding="async" alt="The netlens window: 20 captured requests from the app node to api.shop.test, auth.shop.test and cdn.shop.test, with status, method, host, path, app, type, size and time; a sidebar groups them by app and by domain.">
+      </figure>
+      <div class="rail mono listing-cap">
+        <h2 id="listing-title" class="rail-title">The list</h2>
+      </div>
+      <div class="body listing-text">
+        <p>Each request as it happens: status, method, host, path, the app that sent it, type, size and time. On the left, the same requests grouped by app and by domain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" aria-labelledby="work-title">
+    <div class="grid">
+      <div class="rail mono">
+        <h2 id="work-title" class="rail-title">What you can do</h2>
+        <p>Grouped by what you are trying to do. Only finished work is here: <span data-count>3</span> features so far.</p>
+        <p><a href="features.html">The complete list</a></p>
+      </div>
+      <div class="body" id="situations">
+        <noscript><p>The situations below are drawn by a small script. <a href="features.html">The complete list</a> says the same in short.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="status" id="status" aria-labelledby="status-title">
+    <div class="grid">
+      <div class="rail mono">
+        <h2 id="status-title" class="rail-title">Status</h2>
+        <p>Where netlens stands today.</p>
+      </div>
+      <div class="body">
+        <dl class="facts">
+          <div><dt>Download</dt><dd>None yet. netlens is in development; builds will be offered here when it is ready.</dd></div>
+          <div><dt>Price</dt><dd>Not decided yet. The plans will be shown here exactly as they are written.</dd></div>
+          <div><dt>Runs on</dt><dd>macOS, in a native window. The interface loads nothing from the internet.</dd></div>
+          <div><dt>HTTPS</dt><dd>Decrypted on your Mac with a root certificate netlens makes there. Its private key stays on your Mac.</dd></div>
+          <div><dt>Finished</dt><dd><span data-count>3</span> features, each checked before it is listed. <a href="features.html">See them all</a>.</dd></div>
+          <div><dt>This page</dt><dd>No forms, no cookies, no analytics. It loads nothing from other sites.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="grid foot-row">
+    <span class="brand">netlens</span>
+    <p class="mono">Every screenshot and value on this page is test traffic, sent through a local copy of netlens to .test hosts.</p>
+    <a href="#main" class="mono">Top</a>
+  </div>
+</footer>
+<script src="features.js"></script>
+<script src="site.js"></script>
+</body>
 </html>

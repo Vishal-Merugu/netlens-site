@@ -229,6 +229,7 @@
               <dt>not yet checked</dt><dd>Real internet servers, chains with intermediate certificates from a live server, and a real app that pins its certificate.</dd>
               <dt>good to know</dt><dd>A certificate is flagged from 21 days before it expires. Servers are recorded from netlens's own connections, so a reused connection adds nothing new; the last 1000 servers are kept.</dd>
             </dl>
+          </li>
         </ul>
       </div>
     </div>
@@ -257,6 +258,16 @@
               <dt>checked</dt><dd>11 tests, including a first event delivered while the server was still sending. curl through a running copy received events 300&nbsp;ms apart as the server sent them. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>Streams over decrypted HTTPS and compressed event streams, which are passed through live but shown only once they end.</dd>
               <dt>good to know</dt><dd>Event streams stream from the start; other chunked responses only when switched on, because tools that change a response body skip a body that is never whole. 8&nbsp;MB of each stream is kept by default.</dd>
+            </dl>
+          </li>
+          <li id="ai-api">
+            <h3>AI API view</h3>
+            <p class="what">Calls to the Anthropic, OpenAI (Chat Completions and Responses) and Google Gemini APIs, and to services and local servers that copy them, are tagged &ldquo;ai&rdquo;. Their AI tab shows the system prompt, the conversation with tool calls and results, and the answer, put back together from a stream and updated while it is still arriving, with token counts and cost. A list of every call gives totals per model and holds the price table.</p>
+            <dl>
+              <dt>open it</dt><dd>The AI tab of a tagged request; Tools, AI calls for the list and prices.</dd>
+              <dt>checked</dt><dd>17 unit tests, covering each format whole and streamed, a stream cut off mid-event, API errors and bodies that are not JSON. Whole, streamed and abandoned calls through a running copy to loopback stand-ins for the providers. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Calls to the real providers over decrypted HTTPS; Gemini and the Responses API only through unit tests.</dd>
+              <dt>good to know</dt><dd>The price table starts empty: netlens does not guess what providers charge. Prices are US dollars per million tokens. When an API sends no token counts, they are estimated at four characters a token and marked as estimates.</dd>
             </dl>
           </li>
         </ul>

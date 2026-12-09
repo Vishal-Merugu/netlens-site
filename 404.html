@@ -4,48 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found, netlens</title>
-<meta name="robots" content="noindex">
+<meta name="description" content="This page does not exist.">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="grid top-row">
-    <a class="brand" href="index.html">netlens</a>
-    <nav class="top-nav" aria-label="Pages">
-      <a href="features.html">Features</a>
-      <a href="index.html#status">Status</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main" class="missing">
-  <div class="grid">
-    <div class="rail mono"><p>Response</p></div>
-    <div class="body">
-      <div class="exchange-head mono">
-        <span class="m">GET</span>
-        <span class="s warn">404</span>
-        <span class="url" id="missing-path">this page</span>
+<main id="main">
+  <section class="s lost" aria-labelledby="t-lost">
+    <div class="wrap row">
+      <p class="label">404</p>
+      <div class="body">
+        <p class="reqline"><span class="st c4">404</span>GET <span id="path">this page</span></p>
+        <h1 id="t-lost" class="s-title">Nothing answers at this address.</h1>
+        <p class="prose">The page may have moved, or the link has a typo.</p>
+        <p><a href="index.html" id="home">Go to the netlens home page</a></p>
       </div>
-      <h1>Nothing was captured at this address.</h1>
-      <p class="lede">The page may have moved. <a href="index.html">The front page</a> or <a href="features.html">the list of features</a> should have what you were looking for.</p>
     </div>
-  </div>
+  </section>
 </main>
-
-<footer class="foot">
-  <div class="grid foot-row">
-    <span class="brand">netlens</span>
-    <p class="mono">Every screenshot and value on this page is test traffic, sent through a local copy of netlens to .test hosts.</p>
-    <a href="#main" class="mono">Top</a>
-  </div>
-</footer>
-<script src="site.js"></script>
+<script>
+  // GitHub Pages serves this file for any missing path, so relative links
+  // would break in a subfolder: point them at the site root instead.
+  (function () {
+    var m = location.pathname.match(/^\/netlens-site\//);
+    var root = m ? '/netlens-site/' : '/';
+    if (location.protocol !== 'file:') {
+      document.getElementById('home').href = root;
+      document.querySelectorAll('link[href$=".css"], link[rel="icon"]').forEach(function (l) {
+        l.href = root + l.getAttribute('href');
+      });
+    }
+    document.getElementById('path').textContent = location.pathname;
+  })();
+</script>
 </body>
 </html>

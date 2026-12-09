@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>netlens, a debugging proxy for macOS</title>
-<meta name="description" content="netlens lists every HTTP and HTTPS request your Mac sends, with headers, bodies and timing, decrypted on your own machine. In development; no download yet.">
+<title>netlens, an HTTP(S) debugging proxy for macOS</title>
+<meta name="description" content="netlens lists every request the apps on your Mac make, with headers, bodies and timing, and decrypts HTTPS on your own machine. In development; no download yet.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
@@ -15,136 +15,257 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <div class="grid top-row">
-    <a class="brand" href="index.html">netlens</a>
-    <nav class="top-nav" aria-label="Pages">
-      <a href="features.html">Features</a>
-      <a href="#status">Status</a>
+  <div class="wrap row">
+    <a class="brand" href="index.html">netlens<span>/macOS</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">What it does</a></li>
+        <li><a href="features.html">All features</a></li>
+        <li><a href="#status">Status</a></li>
+        <li class="end">No download yet</li>
+      </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="intro" aria-labelledby="title">
-    <div class="grid">
-      <div class="rail mono">
-        <p>HTTP(S) debugging proxy<br> for macOS</p>
-        <p class="rail-quiet">In development.<br> No download yet.</p>
-      </div>
+  <section class="s hero" aria-labelledby="t-hero">
+    <div class="wrap row">
+      <p class="label">HTTP(S) debugging proxy<br>for macOS</p>
       <div class="body">
-        <h1 id="title">Every request your Mac sends, and exactly what came back.</h1>
-        <p class="lede">netlens sits between your apps and the network. Each request is listed as it happens, with its status, headers, bodies and timing. HTTPS is decrypted on your own machine, with a certificate netlens makes there.</p>
+        <h1 id="t-hero">Read what your apps send, and what comes back.</h1>
+        <p class="lede">netlens sits between the apps on your Mac and the network. Every request is listed as it happens, with its headers, body and timing. HTTPS is decrypted on your own machine, with a certificate netlens makes for you.</p>
+        <p class="state"><b>In development.</b> There is no download yet. This page lists only what is finished and checked.</p>
+      </div>
+    </div>
+
+    <div class="wrap row capture">
+      <p class="label" aria-hidden="true">13 of 20 requests<br>over 3.7 s</p>
+      <div class="body">
+        <table class="flows">
+          <caption>Part of a real capture: a test app talking to a local test server through netlens. Bars show when each request started and how long it took.</caption>
+          <thead><tr><th scope="col">Status</th><th scope="col" class="m">Method</th><th scope="col" class="host">Host</th><th scope="col">Path</th><th scope="col" class="n size">Size</th><th scope="col" class="n">Time</th><th scope="col" class="t"><span class="vh">Timeline</span></th></tr></thead>
+          <tbody>
+          <tr><td class="st ok">200</td><td class="m">POST</td><td class="host">api.shop.test</td><td class="path" title="/v1/session">/v1/session</td><td class="n size">106 B</td><td class="n">41 ms</td><td class="t"><div class="lane"><i style="left:0.0%;width:1.11%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/products?page=1">/v1/products?page=1</td><td class="n size">235 B</td><td class="n">61 ms</td><td class="t"><div class="lane"><i style="left:2.8%;width:1.65%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/products?page=2">/v1/products?page=2</td><td class="n size">235 B</td><td class="n">104 ms</td><td class="t"><div class="lane"><i style="left:4.7%;width:2.81%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">cdn.shop.test</td><td class="path" title="/static/app.js">/static/app.js</td><td class="n size">32.8 KB</td><td class="n">1 ms</td><td class="t"><div class="lane"><i style="left:7.8%;width:0.03%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">cdn.shop.test</td><td class="path" title="/static/hero.jpg">/static/hero.jpg</td><td class="n size">605.5 KB</td><td class="n">2 ms</td><td class="t"><div class="lane"><i style="left:8.1%;width:0.05%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/products/1042">/v1/products/1042</td><td class="n size">107 B</td><td class="n">62 ms</td><td class="t"><div class="lane"><i style="left:8.4%;width:1.68%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/products/1043">/v1/products/1043</td><td class="n size">101 B</td><td class="n">21 ms</td><td class="t"><div class="lane"><i style="left:12.6%;width:0.57%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/cart">/v1/cart</td><td class="n size">77 B</td><td class="n">32 ms</td><td class="t"><div class="lane"><i style="left:33.2%;width:0.86%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/search?q=kettle">/v1/search?q=kettle</td><td class="n size">42 B</td><td class="n">945 ms</td><td class="t"><div class="lane"><i style="left:34.3%;width:25.54%"></i></div></td></tr>
+          <tr><td class="st ok">200</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/recommendations">/v1/recommendations</td><td class="n size">23 B</td><td class="n">163 ms</td><td class="t"><div class="lane"><i style="left:60.2%;width:4.41%"></i></div></td></tr>
+          <tr class="sel"><td class="st c5">502</td><td class="m">POST</td><td class="host">api.shop.test</td><td class="path" title="/v1/checkout">/v1/checkout</td><td class="n size">118 B</td><td class="n">464 ms</td><td class="t"><div class="lane"><i class="bad" style="left:69.6%;width:12.54%"></i></div></td></tr>
+          <tr><td class="st c4">401</td><td class="m">GET</td><td class="host">api.shop.test</td><td class="path" title="/v1/me">/v1/me</td><td class="n size">26 B</td><td class="n">41 ms</td><td class="t"><div class="lane"><i style="left:82.7%;width:1.11%"></i></div></td></tr>
+          <tr><td class="st c5">502</td><td class="m">POST</td><td class="host">api.shop.test</td><td class="path" title="/v1/checkout">/v1/checkout</td><td class="n size">118 B</td><td class="n">462 ms</td><td class="t"><div class="lane"><i class="bad" style="left:84.1%;width:12.49%"></i></div></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="specimen" aria-labelledby="specimen-title">
-    <div class="grid">
-      <div class="rail mono">
-        <h2 id="specimen-title" class="rail-title">One request</h2>
-        <p>As netlens shows it, from test traffic: an app retrying a checkout that keeps failing. Request 6 of 6 in its session.</p>
-      </div>
+  <section class="s" aria-labelledby="t-ex">
+    <div class="wrap row">
+      <p class="label">One request, opened</p>
       <div class="body">
-        <div class="exchange" role="group" aria-label="A captured request and its response">
-          <div class="exchange-head mono">
-            <span class="m">POST</span>
-            <span class="s err">500</span>
-            <span class="url">http://api.shop.test/v1/checkout</span>
-            <span class="meta">373 ms · node</span>
+        <div class="s-head">
+          <h2 id="t-ex">Click a row and read it.</h2>
+          <p>Request and response side by side, headers as sent, bodies decoded. The checkout call above failed; this is everything netlens recorded about it.</p>
+        </div>
+        <div class="exchange">
+          <div>
+            <p class="reqline"><span class="st c5">502</span>POST http://api.shop.test/v1/checkout</p>
+            <table class="hdrs">
+              <caption>Response headers</caption>
+              <tbody>
+                <tr><th scope="row">server</th><td>shop-api/2.3</td></tr>
+                <tr><th scope="row">date</th><td>Wed, 09 Dec 2026 23:05:17 GMT</td></tr>
+                <tr><th scope="row">content-type</th><td>application/json; charset=utf-8</td></tr>
+                <tr><th scope="row">content-length</th><td>118</td></tr>
+                <tr><th scope="row">x-request-id</th><td>req_7f3a91c2</td></tr>
+                <tr><th scope="row">retry-after</th><td>2</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="exchange-cols">
-            <div class="pane">
-              <h3 class="pane-title">Request</h3>
-              <table class="headers mono">
-                <tbody>
-                  <tr><th scope="row">host</th><td>api.shop.test</td></tr>
-                  <tr><th scope="row">user-agent</th><td>shop-web/0.9 node</td></tr>
-                  <tr><th scope="row">accept</th><td>application/json</td></tr>
-                  <tr><th scope="row">content-type</th><td>application/json</td></tr>
-                  <tr><th scope="row">content-length</th><td>46</td></tr>
-                  <tr><th scope="row">authorization</th><td class="long">Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c3JfMjA0MSIsInNjb3BlIjoib3JkZXJzIn0.test-signature</td></tr>
-                </tbody>
-              </table>
-              <pre class="body-text mono">{"cart":"crt_77a1","payment":"card_test_4242"}</pre>
-            </div>
-            <div class="pane">
-              <h3 class="pane-title">Response <span class="err mono">500</span></h3>
-              <table class="headers mono">
-                <tbody>
-                  <tr><th scope="row">server</th><td>BaseHTTP/0.6 Python/3.13.18</td></tr>
-                  <tr><th scope="row">date</th><td>Wed, 09 Dec 2026 23:02:18 GMT</td></tr>
-                  <tr><th scope="row">content-type</th><td>application/json</td></tr>
-                  <tr><th scope="row">x-request-id</th><td><mark>req_9b2f41d3</mark></td></tr>
-                  <tr><th scope="row">content-length</th><td>120</td></tr>
-                </tbody>
-              </table>
-<pre class="body-text mono">{
- "error": "payment_provider_timeout",
- "message": "Upstream did not answer in 300 ms",
- "request_id": "req_9b2f41d3"
+          <div>
+            <p class="hdrs-cap">Request body, 47 B</p>
+<pre class="bodytext">{<span class="k">"cart_id"</span>: <span class="s">"c_5521"</span>, <span class="k">"payment"</span>: <span class="s">"card_test_4242"</span>}</pre>
+            <p class="hdrs-cap">Response body, 118 B, after 464 ms</p>
+<pre class="bodytext">{
+  <span class="k">"error"</span>: <span class="s">"payment_gateway_timeout"</span>,
+  <span class="k">"message"</span>: <span class="s">"Upstream payment service did not answer in 400 ms"</span>,
+  <span class="k">"retry_after"</span>: 2
 }</pre>
-            </div>
           </div>
         </div>
-
-        <figure class="strip" aria-labelledby="strip-cap">
-          <figcaption id="strip-cap" class="strip-cap"><span>The session it came from, saved as <q>Checkout fails on retry</q></span><span class="mono">2.5 s</span></figcaption>
-          <ol class="strip-rows mono">
-            <li><span class="r-id">1</span><span class="r-name">POST /oauth/token</span><span class="r-track"><span class="bar ok" style="--l:0%;--w:3.68%"></span></span><span class="r-ms">92 ms</span></li>
-            <li><span class="r-id">2</span><span class="r-name">GET /v1/me</span><span class="r-track"><span class="bar ok" style="--l:3.88%;--w:1.08%"></span></span><span class="r-ms">27 ms</span></li>
-            <li><span class="r-id">3</span><span class="r-name">GET /v1/catalog</span><span class="r-track"><span class="bar ok" style="--l:5.08%;--w:7.6%"></span></span><span class="r-ms">190 ms</span></li>
-            <li><span class="r-id">4</span><span class="r-name">POST /v1/cart/items</span><span class="r-track"><span class="bar ok" style="--l:12.76%;--w:6%"></span></span><span class="r-ms">150 ms</span></li>
-            <li><span class="r-id">5</span><span class="r-name">POST /v1/checkout <b class="err">500</b></span><span class="r-track"><span class="bar err" style="--l:34.84%;--w:17.72%"></span></span><span class="r-ms">443 ms</span></li>
-            <li class="is-current"><span class="r-id">6</span><span class="r-name">POST /v1/checkout <b class="err">500</b></span><span class="r-track"><span class="bar err" style="--l:84.72%;--w:14.92%"></span></span><span class="r-ms">373 ms</span></li>
-          </ol>
-          <div class="strip-axis mono" aria-hidden="true"><span></span><span></span><span class="axis-track"><span style="--l:0%">0</span><span style="--l:20%">0.5</span><span style="--l:40%">1.0</span><span style="--l:60%">1.5</span><span style="--l:80%">2.0</span><span style="--l:100%">2.5 s</span></span><span></span></div>
+        <figure class="shot window">
+          <img src="img/window.webp" width="1000" height="530" loading="lazy"
+               alt="The top left of the netlens window. The toolbar has a filter box, a Recording switch and a count of 3 alerts. A sidebar groups the requests by app and by domain, api.shop.test with 17 and cdn.shop.test with 3; the list shows status, method, host and path for each request.">
+          <figcaption>The window, top left: requests grouped by app and domain, the recording switch, and three watch alerts waiting.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <section class="listing" aria-labelledby="listing-title">
-    <div class="grid">
-      <figure class="bleed">
-        <img src="img/list.png" width="2880" height="1130" loading="lazy" decoding="async" alt="The netlens window: 20 captured requests from the app node to api.shop.test, auth.shop.test and cdn.shop.test, with status, method, host, path, app, type, size and time; a sidebar groups them by app and by domain.">
-      </figure>
-      <div class="rail mono listing-cap">
-        <h2 id="listing-title" class="rail-title">The list</h2>
+  <section class="s" id="work" aria-labelledby="t-work">
+    <div class="wrap row">
+      <p class="label">What it does</p>
+      <div class="body s-head">
+        <h2 id="t-work">Told the way you would meet it.</h2>
+        <p>What is wrong, what you do in netlens, what you see. Grouped by what you are trying to do. <a href="features.html">The complete list</a> says what each feature does and how it was checked.</p>
       </div>
-      <div class="body listing-text">
-        <p>Each request as it happens: status, method, host, path, the app that sent it, type, size and time. On the left, the same requests grouped by app and by domain.</p>
+    </div>
+
+    <div class="wrap group">
+      <div class="row">
+        <p class="label">find</p>
+        <div class="body">
+          <h3>Find the one request that matters.</h3>
+
+          <article class="sit">
+            <div>
+              <h4>Search everywhere</h4>
+              <dl>
+                <div><dt>problem</dt><dd>A tester sends you an error code. You do not know which call returned it, or when.</dd></div>
+                <div><dt>in netlens</dt><dd>Tools, Search everywhere, or <b>Command Shift F</b>. Type the code.</dd></div>
+                <div><dt>you see</dt><dd>Every request in the list and in saved sessions whose URL, headers or body contain it, with the match marked. Enter opens the request at the match.</dd></div>
+              </dl>
+            </div>
+            <figure class="shot"><img src="img/search.webp" width="639" height="352" loading="lazy" alt="Search everywhere for payment_gateway: 2 of 20 requests match, both POST 502 to api.shop.test/v1/checkout, with the matching text marked in the response body."><figcaption>2 of 20 requests matched, searched in 2 ms.</figcaption></figure>
+          </article>
+
+          <article class="sit">
+            <div>
+              <h4>API map</h4>
+              <dl>
+                <div><dt>problem</dt><dd>Hundreds of calls to one API, and you want to know which endpoint is failing.</dd></div>
+                <div><dt>in netlens</dt><dd>Tools, API map.</dd></div>
+                <div><dt>you see</dt><dd><b>/v1/products/1042</b> and <b>/1043</b> folded into <b>/v1/products/{id}</b>, per host, with how many calls it had, how many failed, and the median and 95th percentile time.</dd></div>
+              </dl>
+            </div>
+            <figure class="shot"><img src="img/endpoints.webp" width="639" height="560" loading="lazy" alt="API map: 11 endpoints on 2 hosts from 20 requests. api.shop.test has 18% errors; POST /v1/checkout failed 2 of 2 times with a median of 462 ms; GET /v1/products/{id} had 6 requests."><figcaption>20 requests folded into 11 endpoints. Checkout failed both times.</figcaption></figure>
+          </article>
+
+          <div class="also">
+            <div><h4>Pause and focus capture</h4><p>One click stops listing requests; they still go through. Or record only some domains or apps.</p></div>
+            <div><h4>Custom columns and saved views</h4><p>A header, a query parameter or a JSON field as a column. Save the list's look under a name.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap group">
+      <div class="row">
+        <p class="label">measure</p>
+        <div class="body">
+          <h3>Work out why it is slow or heavy.</h3>
+
+          <article class="sit">
+            <div>
+              <h4>Performance audit</h4>
+              <dl>
+                <div><dt>problem</dt><dd>The app feels slow on a train, and nothing is obviously broken.</dd></div>
+                <div><dt>in netlens</dt><dd>Tools, Performance audit, Run audit.</dd></div>
+                <div><dt>you see</dt><dd>Text sent uncompressed, files the client cannot cache, very large responses, the same call sent twice, one call per item. Each says what to do and lists the requests behind it.</dd></div>
+              </dl>
+            </div>
+            <figure class="shot"><img src="img/audit.webp" width="639" height="660" loading="lazy" alt="Performance audit of 20 requests: 7 findings, about 98.3 KB could be saved. The first finding, Not compressed, shows two copies of cdn.shop.test/static/app.js at 32.8 KB that would be about 163 B gzipped."><figcaption>7 findings in 20 requests; about 98.3 KB could be saved.</figcaption></figure>
+          </article>
+
+          <div class="also">
+            <div><h4>Statistics</h4><p>Requests, failures, data and time (median, 95%, 99%, slowest), per host and over time, as traffic arrives.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap group">
+      <div class="row">
+        <p class="label">check</p>
+        <div class="body">
+          <h3>Check that an API does what it should.</h3>
+          <div class="also">
+            <div><h4>OpenAPI from traffic</h4><p>A spec written from what you captured. Import one, and responses that differ from it are pointed out, with where and why.</p></div>
+            <div><h4>What changed since last time</h4><p>A request whose answer differs from the previous call is marked, with the lines that differ.</p></div>
+            <div><h4>Cookie and auth inspector</h4><p>Cookies per domain with warnings for weak flags, JSON Web Tokens decoded and re-signable, OAuth sign-ins step by step.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap group">
+      <div class="row">
+        <p class="label">watch</p>
+        <div class="body">
+          <h3>Hear about a failure the moment it happens.</h3>
+
+          <article class="sit">
+            <div>
+              <h4>Watch rules</h4>
+              <dl>
+                <div><dt>problem</dt><dd>Checkout fails now and then, never while you are looking.</dd></div>
+                <div><dt>in netlens</dt><dd>Tools, Watch, Add rule: requests to api.shop.test, status 500 or more, or slower than 800 ms. Try it on the list before saving.</dd></div>
+                <div><dt>you see</dt><dd>A message at the bottom of the window, a count in the toolbar, and a list of alerts that open the request.</dd></div>
+              </dl>
+            </div>
+            <figure class="shot"><img src="img/watch.webp" width="639" height="378" loading="lazy" alt="Watch: one rule, Server errors and slow calls, and three alerts: two POST requests to /v1/checkout with status 502 and one GET that took 945 ms."><figcaption>One rule, three alerts: two 502s and one call that took 945 ms.</figcaption></figure>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap group">
+      <div class="row">
+        <p class="label">change</p>
+        <div class="body">
+          <h3>Change what goes over the wire.</h3>
+          <div class="also">
+            <div><h4>Rewrite rules</h4><p>Set or remove headers and query parameters, set the status, replace body text, from a form. A live preview runs on a captured request before you save.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap group">
+      <div class="row">
+        <p class="label">keep</p>
+        <div class="body">
+          <h3>Keep what you captured, share it, put it to use.</h3>
+
+          <article class="sit">
+            <div>
+              <h4>Type generation</h4>
+              <dl>
+                <div><dt>problem</dt><dd>You need types for an endpoint that has no spec.</dd></div>
+                <div><dt>in netlens</dt><dd>Right-click a request, Generate types. Pick TypeScript, Swift or Rust.</dd></div>
+                <div><dt>you see</dt><dd>Types merged from every call to that endpoint. A field missing from some calls comes out optional; one that is sometimes null, nullable.</dd></div>
+              </dl>
+            </div>
+            <figure class="shot"><img src="img/typegen.webp" width="639" height="505" loading="lazy" alt="Type generation for GET /v1/products?page=1, merged with one other call: TypeScript interfaces ProductsResponse and Item, where discount is optional."><figcaption>Two calls merged. Only some items have discount, so it comes out optional.</figcaption></figure>
+          </article>
+
+          <div class="also">
+            <div><h4>Bug report</h4><p>Picked requests as one Markdown or HTML report with cURL commands. Passwords, tokens and keys are redacted by default.</p></div>
+            <div><h4>Saved history</h4><p>Requests are written to disk and are back after a restart. Name sessions, reopen them, delete them; old ones go first past 500 MB.</p></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="work" aria-labelledby="work-title">
-    <div class="grid">
-      <div class="rail mono">
-        <h2 id="work-title" class="rail-title">What you can do</h2>
-        <p>Grouped by what you are trying to do. Only finished work is here: <span data-count>3</span> features so far.</p>
-        <p><a href="features.html">The complete list</a></p>
-      </div>
-      <div class="body" id="situations">
-        <noscript><p>The situations below are drawn by a small script. <a href="features.html">The complete list</a> says the same in short.</p></noscript>
-      </div>
-    </div>
-  </section>
-
-  <section class="status" id="status" aria-labelledby="status-title">
-    <div class="grid">
-      <div class="rail mono">
-        <h2 id="status-title" class="rail-title">Status</h2>
-        <p>Where netlens stands today.</p>
-      </div>
+  <section class="s" id="status" aria-labelledby="t-status">
+    <div class="wrap row">
+      <p class="label">Status</p>
       <div class="body">
+        <div class="s-head"><h2 id="t-status">Where netlens stands.</h2></div>
         <dl class="facts">
-          <div><dt>Download</dt><dd>None yet. netlens is in development; builds will be offered here when it is ready.</dd></div>
-          <div><dt>Price</dt><dd>Not decided yet. The plans will be shown here exactly as they are written.</dd></div>
-          <div><dt>Runs on</dt><dd>macOS, in a native window. The interface loads nothing from the internet.</dd></div>
-          <div><dt>HTTPS</dt><dd>Decrypted on your Mac with a root certificate netlens makes there. Its private key stays on your Mac.</dd></div>
-          <div><dt>Finished</dt><dd><span data-count>3</span> features, each checked before it is listed. <a href="features.html">See them all</a>.</dd></div>
-          <div><dt>This page</dt><dd>No forms, no cookies, no analytics. It loads nothing from other sites.</dd></div>
+          <dt>download</dt><dd><p>None yet. netlens is being built, and it will be offered here when it is ready.</p></dd>
+          <dt>price</dt><dd><p>Not decided yet. The plans will be shown here, exactly as written, once they are.</p></dd>
+          <dt>runs on</dt><dd><p>macOS, in its own window. The interface loads nothing from the internet.</p></dd>
+          <dt>finished</dt><dd><p>14 features, each with tests and a check through a running copy. <a href="features.html">See the list</a>.</p><p class="sub">Not yet checked in the real Mac window: the work so far was verified in a headless browser.</p></dd>
+          <dt>this page</dt><dd><p>No forms, no cookies, no analytics. Nothing is loaded from other sites.</p></dd>
         </dl>
       </div>
     </div>
@@ -153,13 +274,11 @@
 </main>
 
 <footer class="foot">
-  <div class="grid foot-row">
-    <span class="brand">netlens</span>
-    <p class="mono">Every screenshot and value on this page is test traffic, sent through a local copy of netlens to .test hosts.</p>
-    <a href="#main" class="mono">Top</a>
+  <div class="wrap row">
+    <span>netlens</span>
+    <span>Screenshots and values come from made-up traffic to a local test server (api.shop.test), sent through a running copy of netlens.</span>
+    <a href="#main">Back to top</a>
   </div>
 </footer>
-<script src="features.js"></script>
-<script src="site.js"></script>
 </body>
 </html>

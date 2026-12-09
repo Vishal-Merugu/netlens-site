@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features of netlens</title>
-<meta name="description" content="Every finished feature of netlens, the debugging proxy for macOS, grouped by what you are trying to do.">
+<title>All features, netlens</title>
+<meta name="description" content="Every finished netlens feature, what it does, how it was checked and what is not checked yet.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
@@ -15,41 +15,231 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <div class="grid top-row">
-    <a class="brand" href="index.html">netlens</a>
-    <nav class="top-nav" aria-label="Pages">
-      <a href="features.html" aria-current="page">Features</a>
-      <a href="index.html#status">Status</a>
+  <div class="wrap row">
+    <a class="brand" href="index.html">netlens<span>/macOS</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html#work">What it does</a></li>
+        <li><a href="features.html" aria-current="page">All features</a></li>
+        <li><a href="index.html#status">Status</a></li>
+        <li class="end">No download yet</li>
+      </ul>
     </nav>
   </div>
 </header>
 
-<main id="main" class="features-page">
-  <section class="page-head" aria-labelledby="title">
-    <div class="grid">
-      <div class="rail mono"><p><span data-count>3</span> finished features</p></div>
+<main id="main">
+  <section class="s hero" aria-labelledby="t-all">
+    <div class="wrap row">
+      <p class="label">All features</p>
       <div class="body">
-        <h1 id="title">Everything netlens does today.</h1>
-        <p class="lede">A feature is listed once it is finished and checked. Grouped by what you are trying to do.</p>
+        <h1 id="t-all">Everything that is finished.</h1>
+        <p class="lede">A feature is listed here once it works, has tests and was checked through a running copy of netlens with real requests. Each one says how it was checked.</p>
+        <p class="state"><b>Not checked anywhere yet:</b> the real Mac window. So far the interface was clicked through in a headless browser.</p>
       </div>
     </div>
   </section>
-  <div class="grid">
-    <div class="rail mono"><p><a href="index.html">Back to the front page</a></p></div>
-    <div class="body" id="all">
-      <noscript><p>This list is drawn by a small script from features.js.</p></noscript>
+
+  <!-- ============================================================
+       FEATURE DATA: the one place where finished features are listed.
+       One <li> per finished feature, inside the group for what the
+       person is trying to do.
+       ============================================================ -->
+
+  <section class="s" aria-labelledby="g-find">
+    <div class="wrap row">
+      <p class="label">find</p>
+      <div class="body">
+        <h2 id="g-find" class="s-title">Find the one request that matters</h2>
+        <ul class="flist">
+          <li id="search">
+            <h3>Search everywhere</h3>
+            <p class="what">Find a word, a token or an id in the URLs, headers and bodies of every request: the ones in the list and every session History has saved. Results are grouped by session with the match marked in a short snippet; clicking a match, or Enter, selects the request, opens the right tab and marks the match there.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Search everywhere, or Command Shift F.</dd>
+              <dt>checked</dt><dd>11 unit tests, a running copy searched by hand and in a headless browser.</dd>
+              <dt>limits</dt><dd>Plain text, not regular expressions. Bodies are searched decompressed up to 8 MB each; a search stops after 10 seconds and says so.</dd>
+            </dl>
+          </li>
+          <li id="endpoints">
+            <h3>API map</h3>
+            <p class="what">Groups the requests in the list into endpoints, so <code>/users/123</code> and <code>/users/456</code> are one line, <code>/users/{id}</code>, per host, with how many requests it had, how many failed and how long it typically takes. Click an endpoint for its statuses, sizes and latest path, or to show only its requests in the list. An optional Endpoint column shows each request's pattern, and you can write your own pattern when the grouping is wrong.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, API map.</dd>
+              <dt>checked</dt><dd>11 unit tests, including 10,000 requests; about 50 real requests through a running copy; clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+          <li id="capture">
+            <h3>Pause and focus capture</h3>
+            <p class="what">A Recording / Paused button in the toolbar stops and restarts listing requests with one click. While paused, requests still go through netlens and every tool; they are just not listed or saved, and the button counts how many were skipped. You can also focus recording on some domains (subdomains included) or apps, picked by typing or from what was already seen.</p>
+            <dl>
+              <dt>open it</dt><dd>The Recording button, or Tools, Capture. From a request's menu: Record only this host.</dd>
+              <dt>checked</dt><dd>14 unit tests, curl through a running copy, clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Pause is never saved: netlens always starts recording after a restart.</dd>
+            </dl>
+          </li>
+          <li id="views">
+            <h3>Custom columns and saved views</h3>
+            <p class="what">Add a column to the request list that shows a header, a query parameter or a field of a JSON body, and sort the list by any column with one click on its heading. Save the way the list looks (columns, order, sort, search text and filter) under a name, and switch between saved views from the Views button in the toolbar.</p>
+            <dl>
+              <dt>open it</dt><dd>The Views button in the toolbar, or the command palette.</dd>
+              <dt>checked</dt><dd>10 unit tests, real requests through a running copy, clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="s" aria-labelledby="g-measure">
+    <div class="wrap row">
+      <p class="label">measure</p>
+      <div class="body">
+        <h2 id="g-measure" class="s-title">Work out why it is slow or heavy</h2>
+        <ul class="flist">
+          <li id="audit">
+            <h3>Performance audit</h3>
+            <p class="what">Looks through the captured requests for waste you can fix: text sent without compression, static files the client cannot keep, very large responses, the same call sent twice within a few seconds, and bursts of one call per item where a single call would do. Each finding says what it means, what to do, how much could be saved where that can be measured, and lists the requests behind it.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Performance audit.</dd>
+              <dt>checked</dt><dd>17 unit tests, real requests through a running copy (all five checks found what they should), clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>It runs only when you ask, and never touches traffic.</dd>
+            </dl>
+          </li>
+          <li id="stats">
+            <h3>Statistics</h3>
+            <p class="what">Shows how many requests went through, how many failed, how much data came back and how long requests took (median, 95%, 99%, slowest), per host and over time, updating as traffic arrives. Count every captured request or only the ones the list shows, and click a host to see only it.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Statistics. From a request's menu: Host, Statistics for this host.</dd>
+              <dt>checked</dt><dd>12 unit tests, including 10,000 requests in well under a second; clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="g-check">
+    <div class="wrap row">
+      <p class="label">check</p>
+      <div class="body">
+        <h2 id="g-check" class="s-title">Check that an API does what it should</h2>
+        <ul class="flist">
+          <li id="openapi">
+            <h3>OpenAPI from traffic, and checking against a spec</h3>
+            <p class="what">Writes an OpenAPI 3.0 description of the requests you captured: pick the hosts, and ids in paths become parameters, query strings become parameters and JSON bodies become schemas. Copy it as YAML or JSON, download it, or keep it as the reference. Import a spec (OpenAPI 3 or Swagger 2, JSON or YAML) and netlens points out responses whose status or body differ from it, and requests it does not describe; each request's Spec tab says exactly where and why.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, OpenAPI.</dd>
+              <dt>checked</dt><dd>27 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+          <li id="changes">
+            <h3>What changed since last time</h3>
+            <p class="what">When a request is made again and its answer differs from the previous time (status, content type or body), the list marks it changed. The Changes tab of any request names the previous call and shows the status, header and body lines that differ; Open in Diff shows both side by side.</p>
+            <dl>
+              <dt>open it</dt><dd>The Changes tab of a request, or its menu: Compare with previous call.</dd>
+              <dt>checked</dt><dd>9 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+          <li id="auth">
+            <h3>Cookie and auth inspector</h3>
+            <p class="what">See every cookie your apps get and send, per domain, with plain warnings for weak flags; every JSON Web Token in the traffic, decoded, editable and re-signable with your own key; and each OAuth sign-in rebuilt step by step: sign-in page, redirect back, token exchange, and the requests that used the token.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, the command palette, or the Auth tab on a request.</dd>
+              <dt>checked</dt><dd>30 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="g-watch">
+    <div class="wrap row">
+      <p class="label">watch</p>
+      <div class="body">
+        <h2 id="g-watch" class="s-title">Hear about a failure the moment it happens</h2>
+        <ul class="flist">
+          <li id="watch">
+            <h3>Watch rules</h3>
+            <p class="what">Tell netlens what to look out for (an error status, a call slower than a limit, a response body containing some text, a request that fails) and it lets you know the moment such a request finishes: a message at the bottom of the window, a count in the toolbar, and a list of alerts that jump to the request. A rule can be tried on the requests already in the list before it is saved.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Watch. From a request's menu: Watch requests like this.</dd>
+              <dt>checked</dt><dd>9 unit tests; real requests through a running copy raised exactly the expected alerts; clicked through in a headless browser.</dd>
+              <dt>needs the Mac</dt><dd>A macOS notification when the window is in the background. Today alerts show only inside the app.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="g-change">
+    <div class="wrap row">
+      <p class="label">change</p>
+      <div class="body">
+        <h2 id="g-change" class="s-title">Change what goes over the wire</h2>
+        <ul class="flist">
+          <li id="rewrite">
+            <h3>Rewrite rules</h3>
+            <p class="what">Change matching requests and responses from a form: set, add or remove headers, set or remove query parameters, set the status, and replace body text, plain or with a regular expression. A live preview shows what a rule would do to a captured request before it is saved; changed requests carry a rewrite tag and a Rewrite tab listing every change.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Rewrite.</dd>
+              <dt>checked</dt><dd>14 unit tests; plain HTTP requests through a running copy were changed as the rules said.</dd>
+              <dt>not yet checked</dt><dd>HTTPS traffic. The rules run after decryption, so they should apply the same way.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-labelledby="g-keep">
+    <div class="wrap row">
+      <p class="label">keep</p>
+      <div class="body">
+        <h2 id="g-keep" class="s-title">Keep what you captured, share it, put it to use</h2>
+        <ul class="flist">
+          <li id="history">
+            <h3>Saved history</h3>
+            <p class="what">Finished requests are written to disk and are back after a restart. Sessions can be started, named, reopened and deleted, and a size limit (500 MB by default) removes the oldest sessions, then the oldest requests.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, History.</dd>
+              <dt>checked</dt><dd>13 unit tests; a running copy restarted with the same data; clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Requests still waiting for an answer when netlens quits are not saved.</dd>
+            </dl>
+          </li>
+          <li id="typegen">
+            <h3>Type generation</h3>
+            <p class="what">Turns a JSON body into TypeScript interfaces, Swift Codable structs or Rust serde structs. Every captured call to the same endpoint is merged, so a field that is sometimes missing comes out optional and one that is sometimes null comes out nullable. It follows the selected request.</p>
+            <dl>
+              <dt>open it</dt><dd>A request's menu, Generate types; or Tools; or the command palette.</dd>
+              <dt>checked</dt><dd>26 unit tests. Generated Rust compiled and parsed the captured bodies; generated TypeScript passed <code>tsc --strict</code>.</dd>
+              <dt>needs the Mac</dt><dd>The Swift output has not been compiled yet.</dd>
+            </dl>
+          </li>
+          <li id="report">
+            <h3>Bug report</h3>
+            <p class="what">Turns the requests you pick into one Markdown report, for an issue tracker or a chat, or one HTML page that opens in any browser: a title and your notes, a summary table with status, start offset, time and size, then each request with its headers, bodies, timings and a cURL command. Passwords, tokens, cookies, API keys and JWTs are replaced with [redacted] by default, and the report says how many values were replaced.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Bug report.</dd>
+              <dt>checked</dt><dd>22 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
+              <dt>needs the Mac</dt><dd>Copying the report and saving it to Downloads from the real window.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== END FEATURE DATA ===================== -->
 </main>
 
 <footer class="foot">
-  <div class="grid foot-row">
-    <span class="brand">netlens</span>
-    <p class="mono">Every screenshot and value on this page is test traffic, sent through a local copy of netlens to .test hosts.</p>
-    <a href="#main" class="mono">Top</a>
+  <div class="wrap row">
+    <span>netlens</span>
+    <span>An HTTP(S) debugging proxy for macOS, in development.</span>
+    <a href="index.html">Home</a>
   </div>
 </footer>
-<script src="features.js"></script>
-<script src="site.js"></script>
 </body>
 </html>

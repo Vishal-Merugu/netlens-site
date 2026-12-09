@@ -46,6 +46,27 @@
        person is trying to do.
        ============================================================ -->
 
+  <section class="s" aria-labelledby="g-connect">
+    <div class="wrap row">
+      <p class="label">connect</p>
+      <div class="body">
+        <h2 id="g-connect" class="s-title">Send one program through netlens</h2>
+        <ul class="flist">
+          <li id="launch-helpers">
+            <h3>Run a command through netlens</h3>
+            <p class="what">Type the command you would normally run, such as <code>npm run dev</code>, <code>python3 app.py</code>, <code>docker run ...</code> or an Electron app like <code>/Applications/Slack.app</code>, and get the version to paste. It sends that one program's traffic through netlens and trusts its certificate. Nothing else on the Mac changes, and netlens never runs the command itself. A <code>netlens-run</code> wrapper does the same for any command.</p>
+            <dl>
+              <dt>open it</dt><dd>Automatic Setup, the Run a command tab; or the command palette.</dd>
+              <dt>checked</dt><dd>9 unit tests. Generated commands for curl and Python, and the wrapper, were run for real against a running copy and all three requests appeared in the list. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>HTTPS through the generated commands.</dd>
+              <dt>needs the Mac</dt><dd>Docker Desktop reaching netlens, and Electron apps honouring the proxy flag. Quit an Electron app before starting it this way.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="s" aria-labelledby="g-find">
     <div class="wrap row">
       <p class="label">find</p>

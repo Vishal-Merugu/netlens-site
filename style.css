@@ -280,4 +280,4 @@ figure { margin: 0; }
 #work > .row + .group { margin-top: 40px; }
 @media (max-width: 560px) { .shot.window { display: none; } }
 .s-title { font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; margin-bottom: 20px; }
-.flist code { font-size: .875em; color: var(--ink); }
+.flist code { font-size: .875em; color: var(--ink); white-space: nowrap; }

@@ -114,6 +114,15 @@
               <dt>checked</dt><dd>12 unit tests, including 10,000 requests in well under a second; clicked through in a headless browser.</dd>
             </dl>
           </li>
+          <li id="load-test">
+            <h3>Mini load test</h3>
+            <p class="what">Sends one captured request many times at once and shows how the server holds up: requests per second, response time percentiles, a histogram of how many answered how fast, status counts and connection errors in plain words. Stop it at any time.</p>
+            <dl>
+              <dt>open it</dt><dd>A request's menu, Load test; or Tools; or the command palette.</dd>
+              <dt>checked</dt><dd>9 unit tests; 300 requests through a running copy against a test server; clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>It asks before it starts and names the host. At most 10,000 requests, 50 at a time, 5 minutes per run. The copies go straight to the server and do not fill your list.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>
@@ -189,6 +198,16 @@
               <dt>not yet checked</dt><dd>HTTPS traffic. The rules run after decryption, so they should apply the same way.</dd>
             </dl>
           </li>
+          <li id="mock">
+            <h3>Mocks and replay</h3>
+            <p class="what">Right-click a request and choose Mock this response: from then on netlens answers that exact request itself. A mock can hold a sequence, such as first 503 then 200, each response answering a set number of times after an optional delay. Replay answers every request from the current list or a saved session, so an app runs offline against what it saw before; requests that were not captured get a 404 or go to the server, as you choose.</p>
+            <dl>
+              <dt>open it</dt><dd>A request's menu, Mock this response; or Tools, Mocks and Replay.</dd>
+              <dt>checked</dt><dd>9 unit tests. Through a running copy, a mock made from a captured 503 with a 200 added answered 503, 200, 200; replay answered a captured request with the server stopped. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Replay of HTTPS traffic. It works only for hosts netlens decrypts.</dd>
+              <dt>good to know</dt><dd>Replay stops when netlens quits, so every start is a plain proxy.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>
@@ -225,6 +244,26 @@
               <dt>open it</dt><dd>Tools, Bug report.</dd>
               <dt>checked</dt><dd>22 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
               <dt>needs the Mac</dt><dd>Copying the report and saving it to Downloads from the real window.</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="s" aria-labelledby="g-share">
+    <div class="wrap row">
+      <p class="label">share</p>
+      <div class="body">
+        <h2 id="g-share" class="s-title">Share one Mac with other people</h2>
+        <ul class="flist">
+          <li id="accounts">
+            <h3>Sign-in</h3>
+            <p class="what">netlens works without an account. Anyone can create one; the first account is the owner, who can switch on Require sign-in. From then on netlens shows a sign-in screen and answers nothing until someone signs in, while the proxy keeps working. The owner adds and removes the people who may sign in; everyone can change their password.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Account.</dd>
+              <dt>checked</dt><dd>11 unit tests. A running copy with sign-in required refused the request list signed out and served it signed in, after a restart too. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Off on a fresh install. Five wrong passwords lock that email for up to 15 minutes.</dd>
+              <dt>not yet checked</dt><dd>Password autofill in the real Mac window.</dd>
             </dl>
           </li>
         </ul>

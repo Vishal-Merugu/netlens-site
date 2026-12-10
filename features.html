@@ -125,6 +125,16 @@
               <dt>not yet checked</dt><dd>The real Mac window, and real browsers such as Safari and Chrome over HTTP/2 through netlens.</dd>
             </dl>
           </li>
+          <li id="https-hub">
+            <h3>Everything about HTTPS in one tool</h3>
+            <p class="what">Decrypt HTTPS opens on an overview that says in plain sentences what is decrypted, how long the root certificate stays valid, which of your own server and client certificates are in use, whether the key log is on and what that exposes, and how many servers were seen. Below it, a list of problems seen (an expiring root, certificate warnings, untrusted servers, apps that refused netlens&rsquo;s certificate), each with a button to the section that fixes it. Choosing hosts, the root, server and client certificates, the key log and the TLS inspector are its sections, with all their settings.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Decrypt HTTPS; or the command palette: HTTPS, show what is decrypted and any problems.</dd>
+              <dt>checked</dt><dd>8 unit tests. Through a running copy, with the key log switched on and decryption set to listed hosts only, the overview said so. Clicked through in a headless browser: the overview, all seven sections, a problem list, a long host name and a part that failed to load.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; problems raised by real traffic (checked with a made-up overview and unit tests).</dd>
+              <dt>good to know</dt><dd>The key log being on is shown as a warning, not a problem: it is a choice, but one that exposes traffic. If one part cannot be read, it says so and the rest still shows.</dd>
+            </dl>
+          </li>
           <li id="root-certificate">
             <h3>Your own root certificate</h3>
             <p class="what">The Root certificate tool shows the root netlens signs HTTPS with: its name, SHA-256 and SHA-1 fingerprints, key type and how long it stays valid, with a warning 30&nbsp;days before it expires. Download it as an iPhone profile, a <code>.cer</code> or a PEM file (never the private key). Make a new root, use your own (a <code>.p12</code> with its password, or a certificate and key as PEM or DER), and switch back to the previous root if something stops working.</p>
@@ -204,6 +214,27 @@
               <dt>checked</dt><dd>Browser checks against a running copy with real requests: five searches ranked the right tool first, merged tools were found under their new home, the keyboard moved through every row, and nothing overflowed at 1280 by 800 or 900 by 600.</dd>
               <dt>not yet checked</dt><dd>The real Mac window: the shortcut, focus rings and scrolling there.</dd>
               <dt>good to know</dt><dd>Recently used holds the last 5 tools you opened, kept in this window only. The shortcut can be changed in Keyboard shortcuts.</dd>
+            </dl>
+          </li>
+          <li id="plain-names">
+            <h3>Tools named by what they do</h3>
+            <p class="what">Tools are called by what they do: Decrypt HTTPS, Serve local files, Send to another server, Pause and edit, Slow network, Make requests fail, Block or allow hosts, Allow other devices, Recording, Alerts and more. The old names still find them: typing &ldquo;SSL proxying&rdquo; or &ldquo;Map Local&rdquo; in the tools panel or the command palette lists the renamed tool, and each tool&rsquo;s summary names the classic term.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, or the command palette: type either name.</dd>
+              <dt>checked</dt><dd>Browser checks against a running copy: the new titles, every title in sentence case, the palette finding a tool by its old and its new name, renamed request actions; no console errors, nothing overflowing.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Only the names changed. Commands, links, profiles and the automation API keep working as before.</dd>
+            </dl>
+          </li>
+          <li id="settings-screen">
+            <h3>Settings in one place</h3>
+            <p class="what">A gear at the right of the toolbar, or Cmd+comma, opens Settings: Appearance, Keyboard shortcuts, Account and plans, Memory and long sessions, Redact at capture, Automation API, MCP server and About, each with a one-line description and &ldquo;On&rdquo; where it applies. These used to be tools; every old way in, such as a command, a link or typing the old name in the tools panel, now opens the right section.</p>
+            <dl>
+              <dt>open it</dt><dd>The gear in the toolbar, or Ctrl+comma (Cmd+comma on the Mac).</dd>
+              <dt>checked</dt><dd>Browser checks against a running copy with real requests: each of the 8 sections opened with nothing overflowing, 7 old tool names opened their section, the shortcut opened Settings.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and Cmd+comma there.</dd>
+              <dt>needs the Mac</dt><dd>A Settings item in the app menu of the Mac window.</dd>
+              <dt>good to know</dt><dd>Each section shows the same settings as before; nothing in them moved or was rewritten.</dd>
             </dl>
           </li>
         </ul>
@@ -406,6 +437,16 @@
               <dt>checked</dt><dd>27 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
             </dl>
           </li>
+          <li id="send-hub">
+            <h3>One workspace for sending requests</h3>
+            <p class="what">Send requests keeps several requests open in tabs over the composer, each with its own URL, headers, body and last answer; closing one can be undone. From the request in front, Save to collection keeps it in an existing or a new collection, and Send repeated sends it a chosen number of times, a chosen number at once, after asking. gRPC calls, collections and repeat and load are its other sections.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Send requests; or a request&rsquo;s menu: Open in a new request tab.</dd>
+              <dt>checked</dt><dd>6 unit tests against the real composer, collections and load test, and a local server. In a headless browser against a running copy: two tabs keeping their own URL, a save into a new collection, and a repeat of 15, 3 at a time, that reached the server 15 times.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Open tabs are kept in memory, not in the browser&rsquo;s storage, because a request often carries a token; saved requests belong in collections. A repeat is capped at 10,000 requests, 50 at once and 5 minutes, and can be stopped.</dd>
+            </dl>
+          </li>
           <li id="grpc-compose">
             <h3>Send a gRPC call by hand</h3>
             <p class="what">Pick a method from the <code>.proto</code> files loaded in the Protobuf tool, write the message as JSON (it starts from a template with every field), add metadata, and send it over HTTP/2. Unary and server-streaming answers come back decoded, message by message, with the status, its message and the trailers. Each call also appears in the request list, tagged <code>grpc-compose</code>.</p>
@@ -501,6 +542,17 @@
               <dt>needs the Mac</dt><dd>A macOS notification when the window is in the background. Today alerts show only inside the app.</dd>
             </dl>
           </li>
+          <li id="inbox">
+            <h3>One inbox for everything that needs you</h3>
+            <p class="what">A bell in the toolbar counts unread notices and opens the Inbox: watch alerts, devices the proxy refused, wrong proxy passwords, requests paused at a breakpoint and errors from any tool, newest first, each with a button to the request or the tool that deals with it. Repeats fold into one notice with a count, so a device knocking a hundred times is one line.</p>
+            <dl>
+              <dt>open it</dt><dd>The bell in the toolbar; or the command palette: Inbox, open.</dd>
+              <dt>checked</dt><dd>6 unit tests. Through a running copy, three wrong proxy passwords answered 407 became one notice saying &ldquo;3 times&rdquo;, a request paused at a breakpoint became a second, and the bell&rsquo;s count went once the inbox was seen. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; a device refused by the access list end to end.</dd>
+              <dt>needs the Mac</dt><dd>A macOS notification for new notices while the window is hidden (not built).</dd>
+              <dt>good to know</dt><dd>Notices are kept in memory and start empty each time netlens starts; the tools they point to keep their own records.</dd>
+            </dl>
+          </li>
           <li id="streaming">
             <h3>Streaming viewer</h3>
             <p class="what">Server-Sent Events and newline-delimited JSON reach the app as they arrive, not after the server closes the stream. The Stream tab shows them one row per event while they come in (event, id, data, when it arrived), with a filter, a switch to follow new events, and JSON that opens with a click. Other chunked responses can be streamed too, and how much of each stream netlens keeps is a setting; the app always gets all of it.</p>
@@ -539,6 +591,16 @@
               <dt>open it</dt><dd>Tools, Rewrite.</dd>
               <dt>checked</dt><dd>14 unit tests; plain HTTP requests through a running copy were changed as the rules said.</dd>
               <dt>not yet checked</dt><dd>HTTPS traffic. The rules run after decryption, so they should apply the same way.</dd>
+            </dl>
+          </li>
+          <li id="rules-list">
+            <h3>Every rule in one list</h3>
+            <p class="what">Rules lists the rules of every tool that changes traffic (block and allow lists, CORS, other servers, local files, mocks, rewrite, scripts, breakpoints, request signing, failures, slow network) in one table: the tool, what the rule matches, what it does, and whether it is on. Test a URL says which rules a request would meet, in the order it meets them, and why a rule that matches would not act. Clicking a rule opens its tool.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Rules; or a request&rsquo;s menu: Which rules apply.</dd>
+              <dt>checked</dt><dd>9 unit tests. Through a running copy, four rules made in their own tools were listed in order, a mock answered a real request through the proxy and the test said so, and a bad URL was refused in words. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>The list is read-only: rules are edited in their own tool. A URL typed without a scheme is tested as https.</dd>
             </dl>
           </li>
           <li id="mocks-hub">

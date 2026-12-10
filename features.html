@@ -65,6 +65,17 @@
       <div class="body">
         <h2 id="g-connect" class="s-title">Send one program or one phone through netlens</h2>
         <ul class="flist">
+          <li id="get-started">
+            <h3>A setup checklist that ticks itself</h3>
+            <p class="what">Get started walks you through three steps and ticks each one from what netlens actually sees: send traffic through netlens (this Mac&rsquo;s system proxy, a terminal, one app, or a phone), trust the netlens certificate, and choose what to decrypt. The certificate step ticks on the first decrypted HTTPS request; if an app refuses the certificate, it says which app and for which host. The empty request list shows the real proxy address and a Get started button.</p>
+            <dl>
+              <dt>open it</dt><dd>Get started in the empty request list; or the command palette.</dd>
+              <dt>checked</dt><dd>3 unit tests. On a running copy with real requests through the proxy: a plain request ticked step 1, a strict curl to HTTPS showed &ldquo;curl refused the certificate for localhost&rdquo;, and <code>curl -k</code> ticked step 2. Clicked through in a headless browser in both themes.</dd>
+              <dt>good to know</dt><dd>Only requests from an app on the proxy port count, not Compose, Repeat or imports. What was seen is kept, so a returning user sees the steps ticked; Start over (asked first) clears it. The system proxy and certificate trust are read on opening, after an action and on Check again.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>needs the Mac</dt><dd>Use netlens for this Mac, Trust on this Mac, and Open a ready terminal.</dd>
+            </dl>
+          </li>
           <li id="launch-helpers">
             <h3>Run a command through netlens</h3>
             <p class="what">Type the command you would normally run, such as <code>npm run dev</code>, <code>python3 app.py</code>, <code>docker run ...</code> or an Electron app like <code>/Applications/Slack.app</code>, and get the version to paste. It sends that one program's traffic through netlens and trusts its certificate. Nothing else on the Mac changes, and netlens never runs the command itself. A <code>netlens-run</code> wrapper does the same for any command.</p>

@@ -476,7 +476,17 @@
               <dt>open it</dt><dd>Tools, Fault injection. From a request's menu: Inject a fault.</dd>
               <dt>checked</dt><dd>17 tests. Through a running copy with curl: a 503 answered, a connection dropped, a 64&nbsp;KB body cut at 25% arrived as 16384 bytes, 20&nbsp;KB at 10&nbsp;KB/s took 2.2&nbsp;s, and 56 of 200 requests failed at 30%. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>Faults on decrypted HTTPS to a real server, which takes the same path as plain HTTP.</dd>
-              <dt>good to know</dt><dd>A request gets at most one fault, from the first rule that matches. An error status or a dropped connection is answered before the request reaches the server. Streamed responses can be slowed but not cut or changed. Throttling paces downloads only.</dd>
+              <dt>good to know</dt><dd>A request gets at most one fault, from the first rule that matches. An error status or a dropped connection is answered before the request reaches the server. Streamed responses can be slowed but not cut or changed. Throttling paces downloads only; for uploads too, use Network Conditions.</dd>
+            </dl>
+          </li>
+          <li id="real-throttling">
+            <h3>Slow networks, for real</h3>
+            <p class="what">Pick a network profile in Network Conditions and traffic through the proxy is slowed for real: uploads are read at the profile&rsquo;s upload rate and responses written at its download rate, byte by byte, so progress bars, streaming and time to first byte look as they would on that network. Latency is added once per request, plus once per handshake of a new connection (two for HTTPS), so reused connections are faster, as they really are.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Network Conditions.</dd>
+              <dt>checked</dt><dd>60 tests in the tool and 2 in the engine. On a running copy with 300&nbsp;ms latency and 400&nbsp;kbps down: a 50&nbsp;KB download took 1.65&nbsp;s on a new connection, a second request on the same connection 0.35&nbsp;s against 0.61&nbsp;s for the first, and switching off brought it back to milliseconds. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; HTTP/2 connections carrying many requests at once.</dd>
+              <dt>good to know</dt><dd>Bandwidth is per request, not shared by all requests on a connection or a host. Requests netlens sends itself, from Compose or Repeat, are held for the same total time instead of paced byte by byte. Jitter adds between zero and its value. Presets, custom profiles, scope rules, packet loss and jitter work as before.</dd>
             </dl>
           </li>
           <li id="websocket-editing">

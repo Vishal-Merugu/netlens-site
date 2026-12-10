@@ -236,6 +236,17 @@
               <dt>good to know</dt><dd>The live session is not listed, since it is the list already; up to 200 saved sessions are, most recently used first.</dd>
             </dl>
           </li>
+          <li id="keyboard-pass">
+            <h3>Everything by keyboard</h3>
+            <p class="what">netlens can be used without a mouse. Tab reaches the toolbar, the sidebar, the request list and the splitter, and every focused control shows the same accent ring. In the list the arrow keys, Home, End and the page keys move the selection, over group headers too, where Left and Right close and open a group, and Shift+F10 opens a request&rsquo;s actions. Menus, the tools panel and tools take focus when they open and give it back when they close; Escape closes the top layer first.</p>
+            <dl>
+              <dt>open it</dt><dd>Press Tab.</dd>
+              <dt>checked</dt><dd>In a headless browser on a running copy with real proxied requests: the Tab order with a ring at every stop, moving through the list, actions by Shift+F10 and focus back on Escape, group headers, sorting with Enter and Space, the splitter and sidebar resized by arrows, menus, the tools panel and the palette. An audit of every control in the shell and every tool found no mouse-only control left.</dd>
+              <dt>good to know</dt><dd>The JSON tree&rsquo;s open and close toggles take Tab; its click-to-copy keys do not, since a large body would have thousands of stops. The values stay reachable through the body&rsquo;s text view.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window. Safari&rsquo;s Tab skips buttons unless Press Tab to highlight each item is on; Option+Tab reaches them.</dd>
+              <dt>needs the Mac</dt><dd>Tab with Full Keyboard Access on and off, and the context-menu key on a Mac keyboard.</dd>
+            </dl>
+          </li>
           <li id="plain-names">
             <h3>Tools named by what they do</h3>
             <p class="what">Tools are called by what they do: Decrypt HTTPS, Serve local files, Send to another server, Pause and edit, Slow network, Make requests fail, Block or allow hosts, Allow other devices, Recording, Alerts and more. The old names still find them: typing &ldquo;SSL proxying&rdquo; or &ldquo;Map Local&rdquo; in the tools panel or the command palette lists the renamed tool, and each tool&rsquo;s summary names the classic term.</p>
@@ -279,6 +290,16 @@
       <div class="body">
         <h2 id="g-find" class="s-title">Find the one request that matters</h2>
         <ul class="flist">
+          <li id="find-and-filter">
+            <h3>A filter box that understands what you mean</h3>
+            <p class="what">The filter box at the top reads terms, not just words in the URL: <code>status:5xx</code>, <code>method:POST</code>, <code>host:api</code>, <code>is:error</code>, <code>time:&gt;1s</code>, <code>size:&gt;100kb</code>, <code>"two words"</code>, and a <code>-</code> in front to hide what matches. Each term shows as a chip under the toolbar that you can remove, and suggestions appear as you type: the status classes, and the methods, hosts and apps you actually have. In bodies too also finds the words in headers and bodies.</p>
+            <dl>
+              <dt>open it</dt><dd>The filter box at the top of the window. Empty, it offers your saved views and the advanced Filters tool.</dd>
+              <dt>checked</dt><dd>26 cases of the parser and matcher. In a headless browser on a running copy with real traffic: status, negation, words, a bad term marked and ignored, removing a chip, suggestions by keyboard, a word found only in a request body, Clear, the advanced form; no console errors, nothing overflowing.</dd>
+              <dt>good to know</dt><dd>Several plain words must all be in the URL line; quoted words keep their order. A term the box cannot read, such as <code>status:abc</code>, filters nothing and is marked rather than hiding every row. In bodies too reads the current list only, not saved sessions, and says when it stopped early. The Filters tool stays for rules on headers and bodies.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window: the suggestions list and the search field&rsquo;s own clear button there.</dd>
+            </dl>
+          </li>
           <li id="search">
             <h3>Search everywhere</h3>
             <p class="what">Find a word, a token or an id in the URLs, headers and bodies of every request: the ones in the list and every session History has saved. Results are grouped by session with the match marked in a short snippet; clicking a match, or Enter, selects the request, opens the right tab and marks the match there.</p>

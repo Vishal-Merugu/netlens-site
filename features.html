@@ -84,6 +84,17 @@
               <dt>not yet checked</dt><dd>A real iPhone or Android phone scanning the code and using the URL.</dd>
             </dl>
           </li>
+          <li id="root-certificate">
+            <h3>Your own root certificate</h3>
+            <p class="what">The Root certificate tool shows the root netlens signs HTTPS with: its name, SHA-256 and SHA-1 fingerprints, key type and how long it stays valid, with a warning 30&nbsp;days before it expires. Download it as an iPhone profile, a <code>.cer</code> or a PEM file (never the private key). Make a new root, use your own (a <code>.p12</code> with its password, or a certificate and key as PEM or DER), and switch back to the previous root if something stops working.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Root certificate; or the command palette.</dd>
+              <dt>checked</dt><dd>22 unit tests. On a running copy, roots made with openssl were imported (RSA, EC, and <code>.p12</code> files old and new), and curl and Python checked the certificates netlens then served against each one. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>One previous root is kept, so switching back can itself be undone. Each change asks first and says what breaks.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, installing the profile on a real phone, and a <code>.p12</code> exported by Keychain Access.</dd>
+              <dt>needs the Mac</dt><dd>After a change, the Mac trusts the new root only once you trust it again in Proxy &amp; Certificate.</dd>
+            </dl>
+          </li>
           <li id="app-icon">
             <h3>About netlens, and its own icon</h3>
             <p class="what">The About netlens tool shows the version, the proxy address to point a program at and where the root certificate is. The app carries its own icon in the browser tab, the toolbar, the sign-in screen and, in the Mac app bundle, the Dock and Finder.</p>
@@ -91,6 +102,16 @@
               <dt>open it</dt><dd>Tools, About netlens; or the command palette.</dd>
               <dt>checked</dt><dd>3 tests. The About tool, the toolbar and the sign-in screen were clicked through in a headless browser against a running copy with a real request in it.</dd>
               <dt>needs the Mac</dt><dd>The icon in the Dock, Finder and the app switcher.</dd>
+            </dl>
+          </li>
+          <li id="themes">
+            <h3>Light theme and text size</h3>
+            <p class="what">Tools, Appearance switches netlens between the dark theme, a light theme and following the Mac&rsquo;s Light and Dark appearance, and sets the text size: small, normal, large or larger. Both apply at once, are saved, and are back before the window first draws after a restart. A fresh install stays dark.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Appearance; or the command palette.</dd>
+              <dt>checked</dt><dd>1 unit test. On a running copy with real requests, the main window and every tool were opened in both themes and checked for overflow and for text contrast of at least 3:1; the larger sizes were checked too. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, following the Mac&rsquo;s switch live, and contrast of 4.5:1 for every combination.</dd>
+              <dt>needs the Mac</dt><dd>The window&rsquo;s title bar following the theme, and the Mac&rsquo;s own text size setting.</dd>
             </dl>
           </li>
         </ul>

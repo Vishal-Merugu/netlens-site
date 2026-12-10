@@ -90,7 +90,7 @@
             <dl>
               <dt>open it</dt><dd>Tools, SOCKS proxy; or the command palette.</dd>
               <dt>checked</dt><dd>11 unit tests. On a running copy, curl through <code>--socks5</code>, <code>--socks5-hostname</code> and <code>--socks4a</code> was recorded with the <code>socks</code> tag, HTTPS through SOCKS5 with remote names was decrypted, and the proxy password worked over SOCKS5. Clicked through in a headless browser.</dd>
-              <dt>good to know</dt><dd>The port is 1080 and only this Mac can use it until you tick Let other devices use it. Only CONNECT is supported. SOCKS4 has no password, so it is refused while the proxy password is on. Use remote DNS in the app: by IP address, decrypted HTTPS gets a certificate for that IP, which apps reject.</dd>
+              <dt>good to know</dt><dd>The port is 1080 and only this Mac can use it until you tick Let other devices use it. Only CONNECT is supported. A host name holding a port, such as <code>127.0.0.1:8080</code>, is refused; a bracketed IPv6 address such as <code>[::1]</code> is fine. SOCKS4 has no password, so it is refused while the proxy password is on. Use remote DNS in the app: by IP address, decrypted HTTPS gets a certificate for that IP, which apps reject.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, and a phone or another computer using the port over the network.</dd>
             </dl>
           </li>
@@ -100,7 +100,7 @@
             <dl>
               <dt>open it</dt><dd>Tools, HTTP versions; or the command palette. The Version column is switched on from the same tool.</dd>
               <dt>checked</dt><dd>An end-to-end test runs netlens and drives it with HTTP/2 clients: cleartext through the proxy, HTTPS through CONNECT with <code>h2</code> to a TLS server, and the switch turning new connections back to HTTP/1.1. On a running copy, <code>curl --http2</code> over decrypted HTTPS. Clicked through in a headless browser.</dd>
-              <dt>good to know</dt><dd>On by default, since it changes no request; the switch applies to connections opened afterwards, cleartext HTTP/2 on the proxy port included. Cookies a client sends as separate HTTP/2 fields reach the server joined into one <code>Cookie</code> header, as the standard asks. gRPC through decrypted HTTPS still loses its trailers, so leave gRPC hosts out of SSL Proxying. A quiet HTTP/2 client is pinged every 30 seconds and dropped when it stops answering.</dd>
+              <dt>good to know</dt><dd>On by default, since it changes no request; the switch applies to connections opened afterwards, cleartext HTTP/2 on the proxy port included. Cookies a client sends as separate HTTP/2 fields reach the server joined into one <code>Cookie</code> header, as the standard asks. gRPC through decrypted HTTPS still loses its trailers, so leave gRPC hosts out of SSL Proxying. A quiet HTTP/2 client is pinged every 30 seconds and dropped when it stops answering, and one that stops part way through its opening bytes is dropped after the same 30 seconds an HTTP/1.1 client gets for its headers.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, and real browsers such as Safari and Chrome over HTTP/2 through netlens.</dd>
             </dl>
           </li>
@@ -131,7 +131,7 @@
             <dl>
               <dt>open it</dt><dd>Tools, Client certificates; or the command palette.</dd>
               <dt>checked</dt><dd>5 tests, each with real mutual-TLS handshakes against a local server that requires a client certificate. On a running copy, Compose and decrypted traffic through the proxy both reached a test server that required one, from a <code>.p12</code> with its password; a wrong password and a version 1 certificate were refused in words. Clicked through in a headless browser.</dd>
-              <dt>good to know</dt><dd>Hosts must be listed, with the same patterns as SSL proxying, or given as an IP address (IPv6 as <code>::1</code> or <code>[::1]</code>; a half-bracketed typo such as <code>[::1</code> is refused with a plain message); the first matching entry wins. Only https addresses get a certificate. Keys stay in the data folder, readable by you only, and never appear in exports or the interface. Version 1 certificates cannot be presented; netlens says how to fix them.</dd>
+              <dt>good to know</dt><dd>Hosts must be listed, with the same patterns as SSL proxying, or given as an IP address (IPv6 as <code>::1</code> or <code>[::1]</code>; a half-bracketed typo such as <code>[::1</code> is refused with a plain message); the first matching entry wins. Only https addresses get a certificate. Keys stay in the data folder, readable by you only, and never appear in exports or the interface. Version 1 certificates cannot be presented; netlens says how to fix them. Adding a certificate while the upstream settings are being saved keeps both changes.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, servers that ask for a certificate only after the handshake, and HTTP/3.</dd>
               <dt>needs the Mac</dt><dd>Importing a certificate from the macOS keychain; for now only files are read.</dd>
             </dl>
@@ -546,7 +546,7 @@
               <dt>open it</dt><dd>Tools, Long sessions; or the command palette.</dd>
               <dt>checked</dt><dd>12 unit tests, including 15,000 requests of 2&nbsp;KB within a 16&nbsp;MB budget and a full disk. On a running copy with real requests through the proxy: 15,000 with 16&nbsp;MB (the oldest read back whole, a HAR export of all of them, a search finding a body kept on disk), then 100,000 with 64&nbsp;MB. Clicked through in a headless browser, where the list stayed smooth at 100,000 with live traffic (median frame 16.6&nbsp;ms).</dd>
               <dt>not yet checked</dt><dd>The real Mac window; memory measured by netlens&rsquo;s own estimate rather than by a profiler; reopening a saved session of 100,000 from History.</dd>
-              <dt>good to know</dt><dd>Off on a fresh install, which keeps the usual 10,000 in memory. Short summaries of every request stay in memory (about 30&nbsp;MB at 100,000), so the list and filters work as before. The file is a cache of the running list: emptied at start and deleted when switched off; saved history is what survives a restart. Switching off, or lowering the limit below what the list holds, asks first and keeps the newest.</dd>
+              <dt>good to know</dt><dd>Off on a fresh install, which keeps the usual 10,000 in memory. Short summaries of every request stay in memory (about 30&nbsp;MB at 100,000), so the list and filters work as before; a filter on bodies or headers also looks inside the older requests kept on disk. The file is a cache of the running list: emptied at start and deleted when switched off; saved history is what survives a restart. Switching off, or lowering the limit below what the list holds, asks first and keeps the newest.</dd>
             </dl>
           </li>
           <li id="undo-clear">

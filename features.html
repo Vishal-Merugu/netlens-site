@@ -275,6 +275,15 @@
               <dt>good to know</dt><dd>The first security scan after a big import still reads every request once; after that it answers from its cache.</dd>
             </dl>
           </li>
+          <li id="states-pass">
+            <h3>Every screen says when it cannot read its data</h3>
+            <p class="what">Every tool was opened on a fresh copy, with its data failing to load and with it slowed down, in both themes. A tool that cannot read its data now says so with a Try again button instead of looking empty or showing defaults; one that already has data keeps it, with a line saying it may be out of date. Breakpoint, Capture, Highlight rules and the Inbox were the ones that hid a failure before.</p>
+            <dl>
+              <dt>checked</dt><dd>A sweep in headless Chromium over every tool on a running copy: opened empty in both themes, with every feature API answering 500 and with every feature API delayed 2&nbsp;s. No blank screen, no console error, nothing past the drawer&rsquo;s edge, and each read shows an error or a loading state. The Inbox no longer misses a notice that arrives while it is being read.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window. Tools that only show the request list (Diff, JSON tree, Type generation) have no read of their own to fail.</dd>
+              <dt>needs the Mac</dt><dd>The contrast of error text in the light theme.</dd>
+            </dl>
+          </li>
           <li id="plain-names">
             <h3>Tools named by what they do</h3>
             <p class="what">Tools are called by what they do: Decrypt HTTPS, Serve local files, Send to another server, Pause and edit, Slow network, Make requests fail, Block or allow hosts, Allow other devices, Recording, Alerts and more. The old names still find them: typing &ldquo;SSL proxying&rdquo; or &ldquo;Map Local&rdquo; in the tools panel or the command palette lists the renamed tool, and each tool&rsquo;s summary names the classic term.</p>

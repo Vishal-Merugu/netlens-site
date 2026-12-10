@@ -310,6 +310,16 @@
               <dt>good to know</dt><dd>A request gets at most one fault, from the first rule that matches. An error status or a dropped connection is answered before the request reaches the server. Streamed responses can be slowed but not cut or changed. Throttling paces downloads only.</dd>
             </dl>
           </li>
+          <li id="websocket-editing">
+            <h3>WebSocket editing</h3>
+            <p class="what">Pause either direction of a live WebSocket from its Messages tab: what the app or the server sends waits in a list, in order, until you send it on, edit it first, or drop it, and resuming sends the rest. Any recorded message can be sent again, or put in the send form to change first. Socket.IO and SignalR messages get a decoded view: event name, namespace, ack id and arguments; SignalR invocations, results and pings.</p>
+            <dl>
+              <dt>open it</dt><dd>The Messages tab of an open WebSocket. Commands: pause or resume either direction, send everything held.</dd>
+              <dt>checked</dt><dd>6 tests, through a real netlens and an echo server: three messages held in order, one edited, one dropped, the rest released on resume, and replay in both directions. Clicked through in a headless browser against a live connection.</dd>
+              <dt>not yet checked</dt><dd>Socket.IO and SignalR from their real libraries (decoded from their documented formats); WebSockets inside decrypted HTTPS.</dd>
+              <dt>good to know</dt><dd>Only an open connection can be paused, so an app that sends at once may get its first messages out first. Pings and the close never jump the queue. At most 500 messages are held per connection; after that they pass, so the app never stalls. An edited message is recorded as a new one marked &ldquo;netlens&rdquo;, next to the original. Held messages are dropped when the connection closes.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

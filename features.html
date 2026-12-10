@@ -648,6 +648,17 @@
               <dt>good to know</dt><dd>Folders become part of the request name (&ldquo;Users / Create user&rdquo;) and turn back into folders on export. Bearer, Basic and API key sign-in become headers; other kinds are warned about, not guessed. Secret variables are left empty on export unless you include them. Checks become a Postman test script.</dd>
             </dl>
           </li>
+          <li id="paste-curl">
+            <h3>Paste a request</h3>
+            <p class="what">Paste a cURL, fetch or HTTPie command, a raw HTTP request or a URL anywhere in the window while no field is selected, and it opens in Compose ready to send. Undo in the note that appears puts back what Compose held. The Paste a request tool shows what was read first, with notes on anything that could not be carried over, and can open it in Compose or save it into a collection.</p>
+            <dl>
+              <dt>open it</dt><dd>Paste anywhere in the window; or Tools, Paste a request.</dd>
+              <dt>reads</dt><dd>cURL, fetch as a browser copies it or as written by hand, HTTPie and xh, raw requests and <code>.http</code> file entries, plain URLs.</dd>
+              <dt>checked</dt><dd>19 unit tests. On a running copy in a headless browser: a fetch read with a note about its cookie and saved to a new collection, a bad paste explained, an HTTPie command opened in Compose, a raw request pasted anywhere opening Compose, Undo restoring the earlier draft, and the pasted request sent through the proxy to a local server.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and pasting with Cmd+V from the Mac&rsquo;s clipboard.</dd>
+              <dt>good to know</dt><dd>A paste opens Compose at once rather than asking first; Undo is there instead. Files named in a command (<code>@file</code>) are not read, and a note says which.</dd>
+            </dl>
+          </li>
           <li id="profiles">
             <h3>Profiles</h3>
             <p class="what">Save the rules and settings of the tools you choose, such as the block list, Map Remote, breakpoints and network conditions, as a named profile. Switch between profiles in one click and share one as a file. A switch can be undone, and the active profile is marked, with a note when its tools were changed after switching.</p>

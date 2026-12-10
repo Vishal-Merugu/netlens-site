@@ -129,6 +129,16 @@
               <dt>checked</dt><dd>10 unit tests, real requests through a running copy, clicked through in a headless browser.</dd>
             </dl>
           </li>
+          <li id="tabs-split">
+            <h3>Tabs and split view</h3>
+            <p class="what">A tab bar above the request list keeps several lists open: live traffic, a saved session (read-only, without swapping it in) and a saved view. Each tab remembers its own search, columns, sort, scroll position and selection. Split shows a second list beside the first; select a request on each side and Compare shows what differs in status, headers and bodies, so a good run can be held against a bad one.</p>
+            <dl>
+              <dt>open it</dt><dd>The tab bar above the request list: +, then Split; or the command palette.</dd>
+              <dt>checked</dt><dd>4 route tests. Through a running copy, a good run was set aside as a named session and a bad run captured live; the session opened in a tab, kept its own search when switching, showed a saved response, and split beside live traffic, where Compare reported <code>Status 200 &rarr; 503</code>. Tabs and split survived a reload. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; very large saved sessions.</dd>
+              <dt>good to know</dt><dd>A fresh install has only the Live tab and behaves as before. A saved session tab is read-only. The Filters bar is shared by all tabs. The line-by-line Diff tool is offered only when both requests are in the live list.</dd>
+            </dl>
+          </li>
           <li id="redirect-chains">
             <h3>Redirect chains</h3>
             <p class="what">A request that was redirected, and every request that followed it, gets a Redirects tab with the whole chain in order: each hop&rsquo;s status, method and address, where it sent the client, when it started and how long it took, then the chain&rsquo;s total time and how it ended. Redirect loops are called out, and so is a chain whose next request was never captured. Click a hop to open it.</p>

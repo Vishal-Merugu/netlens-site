@@ -115,6 +115,17 @@
               <dt>not yet checked</dt><dd>The real Mac window, a real app that pins its certificate, and a <code>.p12</code> made by Keychain Access.</dd>
             </dl>
           </li>
+          <li id="client-certificates">
+            <h3>Client certificates</h3>
+            <p class="what">Some servers ask the client for a certificate of its own (mutual TLS). Add a certificate and its key, as a <code>.p12</code> or <code>.pfx</code> file with its password or as PEM or DER files, for the hosts that ask for it, and netlens shows it when it connects to them over HTTPS: for decrypted app traffic and for requests it sends itself from Compose, Repeat and collections. A request that fails because the server wanted a certificate, or refused the one sent, says so in plain words and offers to add one for its host.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Client certificates; or the command palette.</dd>
+              <dt>checked</dt><dd>5 tests, each with real mutual-TLS handshakes against a local server that requires a client certificate. On a running copy, Compose and decrypted traffic through the proxy both reached a test server that required one, from a <code>.p12</code> with its password; a wrong password and a version 1 certificate were refused in words. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Hosts must be named, with the same patterns as SSL proxying; the first matching entry wins. Only https addresses get a certificate. Keys stay in the data folder, readable by you only, and never appear in exports or the interface. Version 1 certificates cannot be presented; netlens says how to fix them.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, servers that ask for a certificate only after the handshake, and HTTP/3.</dd>
+              <dt>needs the Mac</dt><dd>Importing a certificate from the macOS keychain; for now only files are read.</dd>
+            </dl>
+          </li>
           <li id="app-icon">
             <h3>About netlens, and its own icon</h3>
             <p class="what">The About netlens tool shows the version, the proxy address to point a program at and where the root certificate is. The app carries its own icon in the browser tab, the toolbar, the sign-in screen and, in the Mac app bundle, the Dock and Finder.</p>

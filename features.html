@@ -397,6 +397,16 @@
               <dt>needs the Mac</dt><dd>Copying the report and saving it to Downloads from the real window.</dd>
             </dl>
           </li>
+          <li id="import-sessions">
+            <h3>Session files from other tools</h3>
+            <p class="what">Brings captures made elsewhere into netlens: Charles JSON sessions (<code>.chlsj</code>), Fiddler archives (<code>.saz</code>), mitmproxy flow files and HAR files from browsers, Postman or other proxies. The kind of file is recognised from its content. The requests go into the list, into a new saved session named after the file, or replace the list, and every entry that could not be read is listed with the reason. HAR export now carries the real per-phase timings.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Import from other tools; or the command palette.</dd>
+              <dt>checked</dt><dd>13 unit tests. Through a running copy: Charles, Fiddler and mitmproxy files built to match their published formats imported, a text file refused in words, and HAR exported with phases for an imported request and a real one. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Files written by the real Charles, Fiddler and mitmproxy applications; drag and drop.</dd>
+              <dt>good to know</dt><dd>Requests the other tool did not decrypt are reported, not imported, and so are mitmproxy flows that are not HTTP. A cut-off file keeps the requests before the damage. Imported requests are tagged <code>imported</code>, so tools that watch live traffic leave them alone.</dd>
+            </dl>
+          </li>
           <li id="collections">
             <h3>Collections and environments</h3>
             <p class="what">Save the requests you send often in named collections and write <code>{{variables}}</code> in the URL, headers and body. Take values from one answer for the next (a login token, an id), add checks on each answer, and run the whole collection as a test with a report. Environments such as Local or Staging hold the variables for one server; pick the active one above the collections.</p>

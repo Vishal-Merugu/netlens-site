@@ -129,6 +129,16 @@
               <dt>checked</dt><dd>10 unit tests, real requests through a running copy, clicked through in a headless browser.</dd>
             </dl>
           </li>
+          <li id="redirect-chains">
+            <h3>Redirect chains</h3>
+            <p class="what">A request that was redirected, and every request that followed it, gets a Redirects tab with the whole chain in order: each hop&rsquo;s status, method and address, where it sent the client, when it started and how long it took, then the chain&rsquo;s total time and how it ended. Redirect loops are called out, and so is a chain whose next request was never captured. Click a hop to open it.</p>
+            <dl>
+              <dt>open it</dt><dd>The Redirects tab of a redirected request. From a request&rsquo;s menu: Show the redirect chain.</dd>
+              <dt>checked</dt><dd>13 unit tests. Through a running copy with <code>curl -L</code>: a 302, then a 301, then a 200; a loop between two pages; and a 307 to a closed port, each linked as expected, while a separate request to the same address was not. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Redirects a browser follows over HTTPS; only plain HTTP was checked.</dd>
+              <dt>good to know</dt><dd>A redirect is linked to the next request from the same client to the exact address it named, within 60 seconds. When two redirects point to the same place, the latest wins. Chains longer than 50 hops are cut, and the cut is said. Nothing extra is stored on disk.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

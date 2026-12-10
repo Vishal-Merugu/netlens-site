@@ -610,6 +610,16 @@
               <dt>good to know</dt><dd>Undo puts back everything removed in the last minute, not only the last removal. Removed requests are held in memory for that minute. Opening another saved session drops them. Requests dropped by the list limit or replaced by an import are not kept.</dd>
             </dl>
           </li>
+          <li id="undo-settings">
+            <h3>Undo a settings change</h3>
+            <p class="what">Changed a tool&rsquo;s settings and regret it? After every save a notice offers Undo, and for a minute the command &ldquo;Undo the last settings change&rdquo; does the same. That tool&rsquo;s earlier settings come back, and a tool that is open shows them again. It works for every tool that keeps its settings.</p>
+            <dl>
+              <dt>open it</dt><dd>Undo in the notice after a save, or the command palette.</dd>
+              <dt>checked</dt><dd>4 unit tests. Through a running copy: two changes undone in order, a save that changed nothing and a refused save not recorded, and &ldquo;nothing to undo&rdquo; in words. Clicked through in a headless browser for every tool, with no console errors.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Changes are kept for a minute, the newest 20. Only a tool&rsquo;s settings are covered, not rules or items saved elsewhere. A password that was changed is not changed back.</dd>
+            </dl>
+          </li>
           <li id="typegen">
             <h3>Type generation</h3>
             <p class="what">Turns a JSON body into TypeScript interfaces, Swift Codable structs or Rust serde structs. Every captured call to the same endpoint is merged, so a field that is sometimes missing comes out optional and one that is sometimes null comes out nullable. It follows the selected request.</p>

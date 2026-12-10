@@ -570,6 +570,16 @@
               <dt>good to know</dt><dd>By default only requests you send or stop are signed again; a rule can also sign the app&rsquo;s own. Secrets are kept in their own file, never exported and never shown beyond their last four characters. A request that fails to sign still goes out unchanged, labelled <code>not-re-signed</code>, with the reason. Uploads signed chunk by chunk are refused.</dd>
             </dl>
           </li>
+          <li id="paused-queue">
+            <h3>Everything waiting, in one queue</h3>
+            <p class="what">When a request is stopped at a breakpoint or WebSocket messages are held, a bar under the toolbar says how many are waiting, what each one is and how long it has waited, so nothing times out unseen. Resume lets one continue unchanged, Edit opens it where it can be changed, and Resume all lets everything go on. The bar disappears when nothing waits.</p>
+            <dl>
+              <dt>open it</dt><dd>It appears on its own when something waits. Commands: resume everything, show the list.</dd>
+              <dt>checked</dt><dd>On a running copy with real curl requests and a live WebSocket connection: two pauses listed with their waited time, Edit opening the breakpoint and the Messages tab, Resume giving curl its 200, Resume all sending every held message on, and the bar gone afterwards. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; the light theme by eye.</dd>
+              <dt>good to know</dt><dd>Anything that has waited more than ten seconds is marked, since many apps give up at thirty. Resume all leaves a connection&rsquo;s pause switch as it is, so later messages are held again.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

@@ -230,7 +230,7 @@
             <p class="what">netlens fits a 900 by 600 window. As the request list gets narrower, its least needed columns step aside one by one (Type, then App, then Size and #, then Method) so the path always has room. Status, Host, Path and Time stay at every width. The toolbar drops the name beside the icon and the &ldquo;live&rdquo; badge, though a lost connection still shows, and under 760&nbsp;px wide the tools drawer takes the whole width.</p>
             <dl>
               <dt>checked</dt><dd>Browser checks on a running copy: every column at 1280&nbsp;px; Path at least 120&nbsp;px with Type and App gone at 900; nothing outside the window with a filter on and a request selected; the drawer full width at 740. Every tool opened at 1280 by 800, 900 by 600 and 760 by 600 with no errors and nothing overflowing.</dd>
-              <dt>good to know</dt><dd>Columns follow the list&rsquo;s own width, so a split view or a wide sidebar narrows it the same way. Columns you added yourself stay as they are.</dd>
+              <dt>good to know</dt><dd>Columns follow the list&rsquo;s own width, so a split view or a wide sidebar narrows it the same way. Columns you added yourself stay as they are, and make the built-in ones step aside sooner. At any window width, columns also step aside while Path would be under 140&nbsp;px, so the path stays readable.</dd>
               <dt>not yet checked</dt><dd>The real Mac window: its title bar and its smallest size.</dd>
               <dt>needs the Mac</dt><dd>Setting the window&rsquo;s smallest size, if it is smaller than 900 by 600.</dd>
             </dl>
@@ -419,7 +419,7 @@
               <dt>open it</dt><dd>Group, above the request list.</dd>
               <dt>checked</dt><dd>2 unit tests. Browser checks against a running copy with real requests to two hosts: each grouping with its counts and errors, search narrowing the groups, the choice kept after a reload, and 10,000 requests grouped three ways in well under 400&nbsp;ms each.</dd>
               <dt>not yet checked</dt><dd>The real Mac window.</dd>
-              <dt>good to know</dt><dd>A fresh install shows the plain list; the choice is kept across restarts. &ldquo;Errors&rdquo; counts failed requests and statuses of 400 and above. Grouping applies to the main list, not to the second pane of the split view.</dd>
+              <dt>good to know</dt><dd>A fresh install shows the plain list; the choice is kept across restarts. &ldquo;Errors&rdquo; counts failed requests and statuses of 400 and above. Grouping applies to the main list, not to the second pane of the split view. In a small window or a split view, group headers span only the columns on screen, so grouping does not squeeze Path.</dd>
             </dl>
           </li>
           <li id="redirect-chains">

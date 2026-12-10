@@ -426,6 +426,17 @@
               <dt>good to know</dt><dd>Requests sent by a run appear in the list and go through every other tool. A missing variable stops that request with a sentence instead of sending <code>{{name}}</code>. Variable values are stored as plain text on your Mac; secret ones are only hidden in reports.</dd>
             </dl>
           </li>
+          <li id="postman">
+            <h3>Postman and Insomnia</h3>
+            <p class="what">Bring requests you already keep in Postman or Insomnia into Collections, and hand a collection back to Postman users as a file. Before anything is saved you see what the file holds and, in plain words, everything that could not be carried over: scripts, OAuth flows, file uploads.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Postman and Insomnia.</dd>
+              <dt>reads</dt><dd>Postman collections v2.1 and v2.0, Postman environments, Insomnia v4 JSON and v5 YAML exports. A Postman v1 file is refused with a sentence on how to export it again.</dd>
+              <dt>checked</dt><dd>13 unit tests. Through a running copy, a Postman file was previewed and imported, and the imported collection was run through the proxy to a local server; export was downloaded and saved. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window (drag and drop, Save to Downloads); opening the exported file in the real Postman and Insomnia apps.</dd>
+              <dt>good to know</dt><dd>Folders become part of the request name (&ldquo;Users / Create user&rdquo;) and turn back into folders on export. Bearer, Basic and API key sign-in become headers; other kinds are warned about, not guessed. Secret variables are left empty on export unless you include them. Checks become a Postman test script.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

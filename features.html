@@ -841,6 +841,16 @@
               <dt>needs the Mac</dt><dd>Copying the report and saving it to Downloads from the real window.</dd>
             </dl>
           </li>
+          <li id="share-safely">
+            <h3>Share safely</h3>
+            <p class="what">One place to hand captured requests to someone else. Choose the requests, see what will be masked: each kind of secret and where it was found, how many requests hold it, never the values themselves. Then write a bug report, a masked HAR file or a masked encrypted file. The security scan&rsquo;s &ldquo;Export without secrets&rdquo; opens it.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Share safely; or the request&rsquo;s actions.</dd>
+              <dt>checked</dt><dd>2 unit tests. In a headless browser against a running copy with real traffic: the preview without values, a HAR file downloaded with no secrets in it, a short passphrase refused in words, an encrypted file downloaded, the bug report filled with the chosen requests.</dd>
+              <dt>needs the Mac</dt><dd>Saving a HAR and an encrypted file to Downloads from the real window.</dd>
+              <dt>good to know</dt><dd>Masking is always on here; an unmasked export stays in Open and save. The bug report masks with its own rules and shows its text before saving. A preview reads at most 2,000 requests to stay quick; the files mask every request.</dd>
+            </dl>
+          </li>
           <li id="files-hub">
             <h3>Open and save, in one place</h3>
             <p class="what">One place for files: Open and save opens any capture netlens reads and saves the list in any format it writes. Drop a file anywhere on the window to open it. The kind of file is told from its first bytes, not its name; a Postman or Insomnia file goes to Collections, since it holds requests to send. Saved history sessions are listed there too, with In a tab and Open.</p>

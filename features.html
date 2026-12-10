@@ -300,6 +300,16 @@
               <dt>good to know</dt><dd>Replay stops when netlens quits, so every start is a plain proxy.</dd>
             </dl>
           </li>
+          <li id="faults">
+            <h3>Fault injection</h3>
+            <p class="what">Make matching requests fail on purpose, to see how an app copes: answer with an error status, drop the connection, cut the download part way, send a shorter or corrupted body, or send the body slowly at a real, steady speed. Each rule matches URLs like the other tools and can hit only a share of requests, such as 30%. A reminder shows in the toolbar while faults are on.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Fault injection. From a request's menu: Inject a fault.</dd>
+              <dt>checked</dt><dd>17 tests. Through a running copy with curl: a 503 answered, a connection dropped, a 64&nbsp;KB body cut at 25% arrived as 16384 bytes, 20&nbsp;KB at 10&nbsp;KB/s took 2.2&nbsp;s, and 56 of 200 requests failed at 30%. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Faults on decrypted HTTPS to a real server, which takes the same path as plain HTTP.</dd>
+              <dt>good to know</dt><dd>A request gets at most one fault, from the first rule that matches. An error status or a dropped connection is answered before the request reaches the server. Streamed responses can be slowed but not cut or changed. Throttling paces downloads only.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

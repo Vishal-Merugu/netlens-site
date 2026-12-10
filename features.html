@@ -121,7 +121,7 @@
             <dl>
               <dt>open it</dt><dd>Tools, Server certificates; or the command palette.</dd>
               <dt>checked</dt><dd>12 unit tests. On a running copy, <code>openssl s_client</code> through the proxy saw the chosen certificate for one host and a netlens-signed one for another, curl verified against the chosen certificate, and switching it off applied at once. Clicked through in a headless browser.</dd>
-              <dt>good to know</dt><dd>Certificates are served as they are, whatever their dates or names: the tool warns but never refuses them. Hosts default to the names in the certificate, and <code>*.example.com</code> covers every subdomain. When several entries name a host, the first in the list wins. The list never shows a key.</dd>
+              <dt>good to know</dt><dd>Certificates are served as they are, whatever their dates or names: the tool warns but never refuses them. Hosts default to the host names in the certificate; a name that is not a host name, such as <code>My test server</code>, is left out, and when none is left you are asked to type the hosts. <code>*.example.com</code> covers every subdomain. When several entries name a host, the first in the list wins. The list never shows a key.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, a real app that pins its certificate, and a <code>.p12</code> made by Keychain Access.</dd>
             </dl>
           </li>

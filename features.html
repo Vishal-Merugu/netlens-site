@@ -486,6 +486,15 @@
               <dt>good to know</dt><dd>AES-256-GCM under an Argon2id key, in a <code>.nlenc</code> file. The passphrase is at least 8 characters, typed twice and never stored; a lost one cannot be recovered. Hiding passwords, tokens and personal data before saving is off unless you turn it on. Opened requests are tagged <code>imported</code>.</dd>
             </dl>
           </li>
+          <li id="redact-at-capture">
+            <h3>Redact at capture</h3>
+            <p class="what">Masks chosen secrets as requests are recorded: header values, cookies, query parameters, form fields and JSON fields, by name, and optionally anything named like a secret. Masked values never reach the list, saved history or exports; servers still get the real values. A preview shows what would be masked on any captured request, and requests already in the list are masked when you ask.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Redact at capture; or the command palette.</dd>
+              <dt>checked</dt><dd>7 unit tests and route tests. Through a running copy, the test server received the real password, token, cookie and query key, while the stored copy, the HAR, session and CSV exports and the saved history held none of them. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Off on a fresh install, with a suggested set of names ready. Repeat sends what is stored, so it sends masked values. Bodies over 2&nbsp;MB, and bodies that are neither JSON nor a form, are stored as they came. Masking requests already in the list cannot be undone. Masked requests are tagged <code>redacted</code>.</dd>
+            </dl>
+          </li>
           <li id="automation-api">
             <h3>Automation API</h3>
             <p class="what">Scripts and test runners use netlens through the routes under <code>/api/v1</code>, whose names stay the same when the app changes: list and filter requests, read a body, export, switch tools on and off, pause capture, run a collection. The page lists every route with what it does and a curl command to copy.</p>

@@ -131,7 +131,7 @@
             <dl>
               <dt>open it</dt><dd>Tools, Client certificates; or the command palette.</dd>
               <dt>checked</dt><dd>5 tests, each with real mutual-TLS handshakes against a local server that requires a client certificate. On a running copy, Compose and decrypted traffic through the proxy both reached a test server that required one, from a <code>.p12</code> with its password; a wrong password and a version 1 certificate were refused in words. Clicked through in a headless browser.</dd>
-              <dt>good to know</dt><dd>Hosts must be named, with the same patterns as SSL proxying; the first matching entry wins. Only https addresses get a certificate. Keys stay in the data folder, readable by you only, and never appear in exports or the interface. Version 1 certificates cannot be presented; netlens says how to fix them.</dd>
+              <dt>good to know</dt><dd>Hosts must be listed, with the same patterns as SSL proxying, or given as an IP address (IPv6 as <code>::1</code> or <code>[::1]</code>); the first matching entry wins. Only https addresses get a certificate. Keys stay in the data folder, readable by you only, and never appear in exports or the interface. Version 1 certificates cannot be presented; netlens says how to fix them.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, servers that ask for a certificate only after the handshake, and HTTP/3.</dd>
               <dt>needs the Mac</dt><dd>Importing a certificate from the macOS keychain; for now only files are read.</dd>
             </dl>

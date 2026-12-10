@@ -648,11 +648,21 @@
               <dt>needs the Mac</dt><dd>Copying the report and saving it to Downloads from the real window.</dd>
             </dl>
           </li>
+          <li id="files-hub">
+            <h3>Open and save, in one place</h3>
+            <p class="what">One place for files: Open and save opens any capture netlens reads and saves the list in any format it writes. Drop a file anywhere on the window to open it. The kind of file is told from its first bytes, not its name; a Postman or Insomnia file goes to Collections, since it holds requests to send. Saved history sessions are listed there too, with In a tab and Open.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Open and save; or the commands Open a file and Save the list as&hellip;</dd>
+              <dt>checked</dt><dd>On a running copy with real proxied requests: a session saved and opened back, HAR saved and opened with Replace the list, a plain text file refused in plain words, an encrypted file opened after a wrong then the right passphrase, a Postman collection added to Collections, a file dropped on the list, a saved session opened in a tab. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window: dragging a file from Finder, and Save writing to Downloads. Charles, Fiddler and mitmproxy files through this screen.</dd>
+              <dt>good to know</dt><dd>Import from other tools, Encrypted export and Postman and Insomnia now live here as sections and leave the Tools menu; their old commands and links still open them. Replace the list asks first when the list is not empty.</dd>
+            </dl>
+          </li>
           <li id="import-sessions">
             <h3>Session files from other tools</h3>
             <p class="what">Brings captures made elsewhere into netlens: Charles JSON sessions (<code>.chlsj</code>), Fiddler archives (<code>.saz</code>), mitmproxy flow files and HAR files from browsers, Postman or other proxies. The kind of file is recognised from its content. The requests go into the list, into a new saved session named after the file, or replace the list, and every entry that could not be read is listed with the reason. HAR export now carries the real per-phase timings.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, Import from other tools; or the command palette.</dd>
+              <dt>open it</dt><dd>Tools, Open and save, Import from other tools; or the command palette.</dd>
               <dt>checked</dt><dd>13 unit tests. Through a running copy: Charles, Fiddler and mitmproxy files built to match their published formats imported, a text file refused in words, and HAR exported with phases for an imported request and a real one. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>Files written by the real Charles, Fiddler and mitmproxy applications; drag and drop.</dd>
               <dt>good to know</dt><dd>Requests the other tool did not decrypt are reported, not imported, and so are mitmproxy flows that are not HTTP. A cut-off file keeps the requests before the damage. Imported requests are tagged <code>imported</code>, so tools that watch live traffic leave them alone.</dd>
@@ -671,7 +681,7 @@
             <h3>Postman and Insomnia</h3>
             <p class="what">Bring requests you already keep in Postman or Insomnia into Collections, and hand a collection back to Postman users as a file. Before anything is saved you see what the file holds and, in plain words, everything that could not be carried over: scripts, OAuth flows, file uploads.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, Postman and Insomnia.</dd>
+              <dt>open it</dt><dd>Tools, Open and save, Postman and Insomnia.</dd>
               <dt>reads</dt><dd>Postman collections v2.1 and v2.0, Postman environments, Insomnia v4 JSON and v5 YAML exports. A Postman v1 file is refused with a sentence on how to export it again.</dd>
               <dt>checked</dt><dd>13 unit tests. Through a running copy, a Postman file was previewed and imported, and the imported collection was run through the proxy to a local server; export was downloaded and saved. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>The real Mac window (drag and drop, Save to Downloads); opening the exported file in the real Postman and Insomnia apps.</dd>
@@ -703,7 +713,7 @@
             <h3>Encrypted export</h3>
             <p class="what">Save every request, the ones in view or a single one as a file locked with a passphrase, so a capture that holds tokens can be sent to someone safely. Open such a file with its passphrase and the requests come back into the list.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, Encrypted export; the command palette; or a request&rsquo;s menu, Export encrypted.</dd>
+              <dt>open it</dt><dd>Tools, Open and save, Encrypted export; the command palette; or a request&rsquo;s menu, Export encrypted.</dd>
               <dt>checked</dt><dd>17 unit tests. Through a running copy, three requests were exported with no header value readable in the file, opened back, a wrong passphrase refused, and a single redacted request saved to Downloads. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>The real Mac window; files near the 1&nbsp;GB limit.</dd>
               <dt>good to know</dt><dd>AES-256-GCM under an Argon2id key, in a <code>.nlenc</code> file. The passphrase is at least 8 characters, typed twice and never stored; a lost one cannot be recovered. Hiding passwords, tokens and personal data before saving is off unless you turn it on. Opened requests are tagged <code>imported</code>.</dd>

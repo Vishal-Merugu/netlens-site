@@ -329,6 +329,16 @@
               <dt>good to know</dt><dd>Tunnels that are not decrypted, imports and WebSocket upgrades have no timings, and say so.</dd>
             </dl>
           </li>
+          <li id="list-waterfall">
+            <h3>A waterfall column in the list</h3>
+            <p class="what">An optional Waterfall column draws each request in the list as a bar from when it started to when it ended, against the other rows on screen, so slow, overlapping and queued requests stand out while you scroll. Bars are split into DNS, connect, TLS, waiting and download; hover one to see the times.</p>
+            <dl>
+              <dt>open it</dt><dd>The command Show or hide the waterfall column; or right-click a column heading.</dd>
+              <dt>checked</dt><dd>Through a running copy with 303 real requests: one bar per row on screen, the 342&nbsp;ms request the widest with its phases in the tooltip, bars placed after scrolling to the end, sortable by start. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; the light theme by eye; the second pane of the split view, which does not show the column.</dd>
+              <dt>good to know</dt><dd>The scale is the rows on screen, so it changes as you scroll. A request still under way grows on each redraw; a failed one is red. Tunnels that were not decrypted get no bar.</dd>
+            </dl>
+          </li>
           <li id="connections">
             <h3>Connections</h3>
             <p class="what">Every request says which connections it used: the app&rsquo;s connection to netlens and netlens&rsquo;s connection to the server, with addresses, protocol, encryption and whether the connection was new or reused. The Connection tab lists the other requests that shared each one, the Connections tool lists every connection and its requests, and one click narrows the request list to a single connection.</p>

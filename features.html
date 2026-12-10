@@ -63,7 +63,7 @@
     <div class="wrap row">
       <p class="label">connect</p>
       <div class="body">
-        <h2 id="g-connect" class="s-title">Send one program through netlens</h2>
+        <h2 id="g-connect" class="s-title">Send one program or one phone through netlens</h2>
         <ul class="flist">
           <li id="launch-helpers">
             <h3>Run a command through netlens</h3>
@@ -73,6 +73,15 @@
               <dt>checked</dt><dd>9 unit tests. Generated commands for curl and Python, and the wrapper, were run for real against a running copy and all three requests appeared in the list. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>HTTPS through the generated commands.</dd>
               <dt>needs the Mac</dt><dd>Docker Desktop reaching netlens, and Electron apps honouring the proxy flag. Quit an Electron app before starting it this way.</dd>
+            </dl>
+          </li>
+          <li id="pac-file">
+            <h3>A PAC file for phones and browsers</h3>
+            <p class="what">netlens serves a proxy auto-config file at <code>/proxy.pac</code> on its proxy port. Give its URL to a phone or browser and only the hosts you chose go through netlens; everything else goes direct, so the device stays fast and its other apps are left alone. The tool lists the hosts, shows the URL with a QR code to scan, and shows the file. With no hosts chosen, every host goes through netlens.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, PAC file; or Add to the PAC file on a request; or the command palette.</dd>
+              <dt>checked</dt><dd>7 unit tests. Through a running copy, a headless Chromium given the PAC URL sent the chosen host through netlens and another host direct. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>A real iPhone or Android phone scanning the code and using the URL.</dd>
             </dl>
           </li>
           <li id="app-icon">

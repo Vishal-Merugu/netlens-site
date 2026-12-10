@@ -529,6 +529,16 @@
               <dt>good to know</dt><dd>Requests still waiting for an answer when netlens quits are not saved.</dd>
             </dl>
           </li>
+          <li id="large-sessions">
+            <h3>Long sessions</h3>
+            <p class="what">Keep far more than 10,000 requests. Switch on Long sessions and the list keeps up to the number you choose (100,000 suggested, up to 1,000,000). Whole requests stay in memory up to a budget you set; older ones are written to a file in the data folder and read back when you open them, export or search. The tool shows how many requests are in the list, in memory and on disk, and how much memory and disk they take.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Long sessions; or the command palette.</dd>
+              <dt>checked</dt><dd>12 unit tests, including 15,000 requests of 2&nbsp;KB within a 16&nbsp;MB budget and a full disk. On a running copy with real requests through the proxy: 15,000 with 16&nbsp;MB (the oldest read back whole, a HAR export of all of them, a search finding a body kept on disk), then 100,000 with 64&nbsp;MB. Clicked through in a headless browser, where the list stayed smooth at 100,000 with live traffic (median frame 16.6&nbsp;ms).</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; memory measured by netlens&rsquo;s own estimate rather than by a profiler; reopening a saved session of 100,000 from History.</dd>
+              <dt>good to know</dt><dd>Off on a fresh install, which keeps the usual 10,000 in memory. Short summaries of every request stay in memory (about 30&nbsp;MB at 100,000), so the list and filters work as before. The file is a cache of the running list: emptied at start and deleted when switched off; saved history is what survives a restart. Switching off, or lowering the limit below what the list holds, asks first and keeps the newest.</dd>
+            </dl>
+          </li>
           <li id="undo-clear">
             <h3>Undo clear and delete</h3>
             <p class="what">Cleared the list or deleted a request by mistake? For a minute it can be undone: a notice offers Undo, and Cmd+Z or the command &ldquo;Undo clear or delete&rdquo; do the same. Requests come back with their own ids, and saved history writes them to disk again.</p>

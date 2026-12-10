@@ -175,6 +175,16 @@
               <dt>limits</dt><dd>Plain text, not regular expressions. Bodies are searched decompressed up to 8 MB each; a search stops after 10 seconds and says so.</dd>
             </dl>
           </li>
+          <li id="json-viewer">
+            <h3>JSON tree</h3>
+            <p class="what">JSON bodies open as a collapsible tree that says on every row what it is: a string with its length, a number, a boolean, null, or an object or array with its count and its size. Hovering a row offers Copy path and Copy value, the filter box finds keys and values, and JSON Query (JSONPath or jq) is the Query mode of the same view, so there is one place to look at JSON.</p>
+            <dl>
+              <dt>open it</dt><dd>The JSON view of any request or response body. The command palette can focus the filter or the query, or expand the tree.</dd>
+              <dt>checked</dt><dd>In a headless browser against a running copy: types, string lengths, counts and sizes, a 20-digit number shown exactly, Copy path <code>$.user.name</code> and Copy value, the filter&rsquo;s match count, a JSONPath query on a captured body, and a 3.8 MB body of 60,000 rows opened in well under 4 seconds.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Sizes are of compact JSON, counted in characters. They are worked out for at most 200,000 values at once and shown on hover for bigger parts. The JSON Query scratch pad stays a tool for pasted JSON; the right-click menu on a row is kept.</dd>
+            </dl>
+          </li>
           <li id="endpoints">
             <h3>API map</h3>
             <p class="what">Groups the requests in the list into endpoints, so <code>/users/123</code> and <code>/users/456</code> are one line, <code>/users/{id}</code>, per host, with how many requests it had, how many failed and how long it typically takes. Click an endpoint for its statuses, sizes and latest path, or to show only its requests in the list. An optional Endpoint column shows each request's pattern, and you can write your own pattern when the grouping is wrong.</p>

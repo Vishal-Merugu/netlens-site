@@ -249,6 +249,16 @@
               <dt>good to know</dt><dd>A certificate is flagged from 21 days before it expires. Servers are recorded from netlens's own connections, so a reused connection adds nothing new; the last 1000 servers are kept.</dd>
             </dl>
           </li>
+          <li id="cors">
+            <h3>CORS helper</h3>
+            <p class="what">Every cross-origin request a web page makes gets a CORS tab. It says whether the browser lets the page read the answer, and if not, why in plain words and what the server should send instead. While you develop, one click makes netlens answer the preflights and add the CORS headers for that API's host, so the page works before the server is fixed.</p>
+            <dl>
+              <dt>open it</dt><dd>The CORS tab of a request; Tools, CORS; the command CORS: show blocked requests; a request's menu, Add CORS headers for this host.</dd>
+              <dt>checked</dt><dd>9 unit tests. Through a running copy, with curl sending the headers a browser would send to a server with no CORS headers: a preflight answered 501 and a GET with cookies were both reported as blocked with the right reasons, and with the helper on both came back allowed. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>A real browser page making the requests.</dd>
+              <dt>good to know</dt><dd>Off and empty until you add a host. Whether credentials were sent is judged from a Cookie header, since the page's setting is not on the wire. The helper echoes the page's origin and allows credentials rather than sending *, and the tab says when the headers came from netlens.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

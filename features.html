@@ -94,6 +94,16 @@
               <dt>not yet checked</dt><dd>The real Mac window, and a phone or another computer using the port over the network.</dd>
             </dl>
           </li>
+          <li id="http2-inbound">
+            <h3>HTTP/2 from apps and browsers</h3>
+            <p class="what">Apps can speak HTTP/2 to netlens: on decrypted HTTPS it offers <code>h2</code> the way servers do, and the proxy port also accepts cleartext HTTP/2 with prior knowledge. Every tool works the same on those requests. The list can show each request&rsquo;s HTTP version in a Version column, and the HTTP versions tool counts requests by version and has the switch to turn HTTP/2 off if an app misbehaves.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, HTTP versions; or the command palette. The Version column is switched on from the same tool.</dd>
+              <dt>checked</dt><dd>An end-to-end test runs netlens and drives it with HTTP/2 clients: cleartext through the proxy, HTTPS through CONNECT with <code>h2</code> to a TLS server, and the switch turning new connections back to HTTP/1.1. On a running copy, <code>curl --http2</code> over decrypted HTTPS. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>On by default, since it changes no request; the switch applies to connections opened afterwards. gRPC through decrypted HTTPS still loses its trailers, so leave gRPC hosts out of SSL Proxying. A quiet HTTP/2 client is pinged every 30 seconds and dropped when it stops answering.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and real browsers such as Safari and Chrome over HTTP/2 through netlens.</dd>
+            </dl>
+          </li>
           <li id="root-certificate">
             <h3>Your own root certificate</h3>
             <p class="what">The Root certificate tool shows the root netlens signs HTTPS with: its name, SHA-256 and SHA-1 fingerprints, key type and how long it stays valid, with a warning 30&nbsp;days before it expires. Download it as an iPhone profile, a <code>.cer</code> or a PEM file (never the private key). Make a new root, use your own (a <code>.p12</code> with its password, or a certificate and key as PEM or DER), and switch back to the previous root if something stops working.</p>

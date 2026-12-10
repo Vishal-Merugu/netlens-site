@@ -147,6 +147,16 @@
               <dt>needs the Mac</dt><dd>Importing a certificate from the macOS keychain; for now only files are read.</dd>
             </dl>
           </li>
+          <li id="decrypt-inline">
+            <h3>Why a connection was not decrypted</h3>
+            <p class="what">An HTTPS connection netlens did not read says why on its Not decrypted tab, with the one change that fixes it. The app did not accept the netlens certificate: trust the certificate, or stop decrypting the host. The app pins its certificate because it already accepted netlens for another host: stop decrypting it so the app works again. Or the decrypt list passed it through: decrypt this host in one click.</p>
+            <dl>
+              <dt>open it</dt><dd>Select the connection, Not decrypted tab; or right-click the row, Decrypt this host.</dd>
+              <dt>checked</dt><dd>3 unit tests. On a running copy with real curl requests: a refusal read as not trusted, then Do not decrypt for the host, a passed connection decrypted again in one click, the row action, and a pinned reading once curl had accepted netlens for another host. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and a real app that pins its certificate.</dd>
+              <dt>good to know</dt><dd>Pinning is inferred, not proven: the same app accepted netlens for another host. Without that evidence the tab says the app did not accept the certificate, and adds that a refusal after trusting means pinning.</dd>
+            </dl>
+          </li>
           <li id="app-icon">
             <h3>About netlens, and its own icon</h3>
             <p class="what">The About netlens tool shows the version, the proxy address to point a program at and where the root certificate is. The app carries its own icon in the browser tab, the toolbar, the sign-in screen and, in the Mac app bundle, the Dock and Finder.</p>

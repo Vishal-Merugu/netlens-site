@@ -139,6 +139,16 @@
               <dt>good to know</dt><dd>A redirect is linked to the next request from the same client to the exact address it named, within 60 seconds. When two redirects point to the same place, the latest wins. Chains longer than 50 hops are cut, and the cut is said. Nothing extra is stored on disk.</dd>
             </dl>
           </li>
+          <li id="pages">
+            <h3>Pages</h3>
+            <p class="what">Groups the requests in the list by the web page that made them. Each page you open in a browser shows its title, how many requests it made, their size, how many failed and how long it took to load. One click lists only that page&rsquo;s requests; a chip in the toolbar brings everything back.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Pages. From a request&rsquo;s menu: List only its page&rsquo;s requests.</dd>
+              <dt>checked</dt><dd>10 unit tests. Through a running copy, with a headless Chromium using netlens as its proxy: a redirect to an HTML page with a stylesheet, a script, an image and a failing fetch became one page of 6 requests with 1 error, and a separate curl request stayed outside any page. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Safari and apps that send no Sec-Fetch headers; single-page apps that change pages without a navigation stay one page.</dd>
+              <dt>good to know</dt><dd>It only reads and has no settings. A request that names no referring page joins its client&rsquo;s newest page only within 10 seconds. The load time ends with the last request started within a minute of the navigation, so polling does not stretch it. Frames count as part of their parent page. At most 500 pages are listed.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

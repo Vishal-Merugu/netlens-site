@@ -216,6 +216,16 @@
               <dt>good to know</dt><dd>Tunnels that are not decrypted, imports and WebSocket upgrades have no timings, and say so.</dd>
             </dl>
           </li>
+          <li id="connections">
+            <h3>Connections</h3>
+            <p class="what">Every request says which connections it used: the app&rsquo;s connection to netlens and netlens&rsquo;s connection to the server, with addresses, protocol, encryption and whether the connection was new or reused. The Connection tab lists the other requests that shared each one, the Connections tool lists every connection and its requests, and one click narrows the request list to a single connection.</p>
+            <dl>
+              <dt>open it</dt><dd>The Connection tab of a request; Tools, Connections; a request&rsquo;s menu, Show requests on the same connection.</dd>
+              <dt>checked</dt><dd>6 tests. Through a running copy, two requests in one curl call shared app connection #1 and one server connection, the second marked reused, and a request through a CONNECT tunnel recorded the tunnel. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>HTTP/2 to a real server; connections through an external proxy, where the server address is the proxy&rsquo;s.</dd>
+              <dt>good to know</dt><dd>App connections are numbered from 1 each time netlens starts, so two saved sessions can show the same number. Requests answered by a tool, such as a mock, have no server side. The tool reads the list when opened, with a Refresh button, so it costs nothing while traffic flows. Tunnels that are not decrypted are not listed.</dd>
+            </dl>
+          </li>
           <li id="cache-inspector">
             <h3>Cache inspector</h3>
             <p class="what">Every response gets a Cache tab that says in plain words whether it is cached, by whom (the browser, or shared caches such as CDNs), for how long, and why. One button sends the request again with its ETag or Last-Modified to check that the server answers 304. The Cache inspector tool counts how each host's responses are cached and flags static files that are downloaded again on every visit.</p>
@@ -368,6 +378,15 @@
               <dt>good to know</dt><dd>Replay stops when netlens quits, so every start is a plain proxy.</dd>
             </dl>
           </li>
+          <li id="spec-mocks">
+            <h3>Mocks from a spec</h3>
+            <p class="what">Turn the operations of the OpenAPI spec you imported into mocks, one at a time or all at once, so an app can run against an API that is not built yet. Each mock answers with the spec&rsquo;s example, or a sample body built from its schema. When the spec is imported again, the mocks follow it, except the ones you changed by hand, which are marked Edited.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Mocks from a spec.</dd>
+              <dt>checked</dt><dd>7 unit tests. Through a running copy, a YAML spec was imported, every mock made, and real requests through the proxy answered by them; a new import updated a changed example at once and removed the dropped operation&rsquo;s mock. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>The mocks live in the Mocks list, named &ldquo;From spec: GET /path&rdquo;, after your own, so they are edited, paused and ordered in one place. Each answers the lowest 2xx response the spec lists, with JSON examples preferred. Deleting the spec leaves the mocks in place. Bodies over 1&nbsp;MB are refused.</dd>
+            </dl>
+          </li>
           <li id="faults">
             <h3>Fault injection</h3>
             <p class="what">Make matching requests fail on purpose, to see how an app copes: answer with an error status, drop the connection, cut the download part way, send a shorter or corrupted body, or send the body slowly at a real, steady speed. Each rule matches URLs like the other tools and can hit only a share of requests, such as 30%. A reminder shows in the toolbar while faults are on.</p>
@@ -474,6 +493,16 @@
               <dt>checked</dt><dd>13 unit tests. Through a running copy, a Postman file was previewed and imported, and the imported collection was run through the proxy to a local server; export was downloaded and saved. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>The real Mac window (drag and drop, Save to Downloads); opening the exported file in the real Postman and Insomnia apps.</dd>
               <dt>good to know</dt><dd>Folders become part of the request name (&ldquo;Users / Create user&rdquo;) and turn back into folders on export. Bearer, Basic and API key sign-in become headers; other kinds are warned about, not guessed. Secret variables are left empty on export unless you include them. Checks become a Postman test script.</dd>
+            </dl>
+          </li>
+          <li id="profiles">
+            <h3>Profiles</h3>
+            <p class="what">Save the rules and settings of the tools you choose, such as the block list, Map Remote, breakpoints and network conditions, as a named profile. Switch between profiles in one click and share one as a file. A switch can be undone, and the active profile is marked, with a note when its tools were changed after switching.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Profiles.</dd>
+              <dt>checked</dt><dd>5 unit tests. Through a running copy, a block rule saved in a profile, switched off, switched back and undone, with requests through the proxy answering 403, 200, 403, 200. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Downloading a profile file in the real Mac window, where the text is copied instead.</dd>
+              <dt>good to know</dt><dd>Switching replaces the settings of the tools in the profile and leaves the rest alone. Accounts, the proxy password, API keys, the upstream proxy and who may connect are never in a profile, and a file naming one is refused. Importing a file only adds the profile; nothing changes until you switch to it.</dd>
             </dl>
           </li>
           <li id="encrypted-export">

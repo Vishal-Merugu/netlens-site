@@ -664,6 +664,16 @@
               <dt>good to know</dt><dd>The list is read-only: rules are edited in their own tool. A URL typed without a scheme is tested as https.</dd>
             </dl>
           </li>
+          <li id="active-rules">
+            <h3>What is on, and pause it all</h3>
+            <p class="what">A chip in the toolbar says how many tools are changing your traffic right now (&ldquo;2 rules on&rdquo;). Click it to see each one with what it does (&ldquo;Slow 3G, for every request&rdquo;), switch any of them off or back on, or open it. Pause all rules lets every request through untouched, still recorded; Resume rules puts everything back exactly as it was, because pausing changes no tool&rsquo;s settings.</p>
+            <dl>
+              <dt>open it</dt><dd>The rules chip in the toolbar, or the command palette.</dd>
+              <dt>checked</dt><dd>11 unit tests. Through a running copy with real requests: a block rule answered 403, paused 200, resumed 403; Slow 3G took 4 s, paused 7 ms, resumed 4 s; every request recorded. The panel clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>The chip is hidden while nothing is on, so a fresh install stays calm. A pause is kept across a restart, and a request already under way finishes as it started.</dd>
+            </dl>
+          </li>
           <li id="mocks-hub">
             <h3>Every mock in one place</h3>
             <p class="what">One Mocks tool lists every made-up answer, from local files, typed-in answers, captured responses and an OpenAPI spec, in the order a request meets them, each with what it answers, its hits, a switch, move, edit and delete. One switch turns them all on or off, one form makes a new mock whatever it answers with, and a box tells you which mock would answer a URL and why the others would not.</p>

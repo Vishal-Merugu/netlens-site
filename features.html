@@ -370,6 +370,16 @@
               <dt>good to know</dt><dd>A certificate is flagged from 21 days before it expires. Servers are recorded from netlens's own connections, so a reused connection adds nothing new; the last 1000 servers are kept.</dd>
             </dl>
           </li>
+          <li id="tls-keylog">
+            <h3>TLS key log for Wireshark</h3>
+            <p class="what">netlens can write the TLS keys of every session it takes part in, apps to netlens and netlens to servers, to a key log file that Wireshark reads, so a packet capture of the same traffic can be decrypted there. A &ldquo;Key log on&rdquo; reminder stays in the toolbar while it writes.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, TLS key log; or the command palette.</dd>
+              <dt>checked</dt><dd>Unit tests for the file format, nothing written while off, and the file readable by its owner only. Through a running copy, curl through the proxy to a local HTTPS server: every key curl and the server logged themselves was in netlens&rsquo;s file, so both sides of the decrypted request can be read. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Off by default, and it asks before switching on. One file in netlens&rsquo;s data folder, never exported; it is kept when you switch off, and emptying it is a separate step that asks first.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and opening the file in Wireshark itself; the format was checked against curl&rsquo;s and Python&rsquo;s own key logs.</dd>
+            </dl>
+          </li>
           <li id="cors">
             <h3>CORS helper</h3>
             <p class="what">Every cross-origin request a web page makes gets a CORS tab. It says whether the browser lets the page read the answer, and if not, why in plain words and what the server should send instead. While you develop, one click makes netlens answer the preflights and add the CORS headers for that API's host, so the page works before the server is fixed.</p>

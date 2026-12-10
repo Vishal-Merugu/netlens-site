@@ -100,7 +100,7 @@
             <dl>
               <dt>open it</dt><dd>Tools, HTTP versions; or the command palette. The Version column is switched on from the same tool.</dd>
               <dt>checked</dt><dd>An end-to-end test runs netlens and drives it with HTTP/2 clients: cleartext through the proxy, HTTPS through CONNECT with <code>h2</code> to a TLS server, and the switch turning new connections back to HTTP/1.1. On a running copy, <code>curl --http2</code> over decrypted HTTPS. Clicked through in a headless browser.</dd>
-              <dt>good to know</dt><dd>On by default, since it changes no request; the switch applies to connections opened afterwards. gRPC through decrypted HTTPS still loses its trailers, so leave gRPC hosts out of SSL Proxying. A quiet HTTP/2 client is pinged every 30 seconds and dropped when it stops answering.</dd>
+              <dt>good to know</dt><dd>On by default, since it changes no request; the switch applies to connections opened afterwards, cleartext HTTP/2 on the proxy port included. Cookies a client sends as separate HTTP/2 fields reach the server joined into one <code>Cookie</code> header, as the standard asks. gRPC through decrypted HTTPS still loses its trailers, so leave gRPC hosts out of SSL Proxying. A quiet HTTP/2 client is pinged every 30 seconds and dropped when it stops answering.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, and real browsers such as Safari and Chrome over HTTP/2 through netlens.</dd>
             </dl>
           </li>
@@ -331,7 +331,7 @@
             <dl>
               <dt>open it</dt><dd>Tools, Compose gRPC; or the command palette.</dd>
               <dt>checked</dt><dd>7 tests, including a unary call and a three-message stream over real HTTP/2 on loopback, an error status, and a TLS server with a self-signed certificate. Clicked through in a headless browser against a demo server.</dd>
-              <dt>good to know</dt><dd>Client-streaming and bidirectional methods are listed but cannot be sent yet. Calls go straight to the server, not through the other tools. An address without a scheme means plain HTTP/2; <code>https://</code> means TLS. Answers stop at 16&nbsp;MB, 1,000 messages or the time limit (30&nbsp;s by default), and what arrived is kept.</dd>
+              <dt>good to know</dt><dd>Client-streaming and bidirectional methods are listed but cannot be sent yet. Calls go straight to the server, not through the other tools. An address without a scheme means plain HTTP/2; <code>https://</code> means TLS. Answers stop at 16&nbsp;MB, 1,000 messages or the time limit (30&nbsp;s by default), and what arrived is kept. Compressed messages in one answer share one 64&nbsp;MB limit when inflated; any past it are listed as not inflated, with the reason. A metadata value with a control character is refused, naming the entry, before anything is sent.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, real-world gRPC servers, and compressed answers.</dd>
             </dl>
           </li>

@@ -84,6 +84,16 @@
               <dt>not yet checked</dt><dd>A real iPhone or Android phone scanning the code and using the URL.</dd>
             </dl>
           </li>
+          <li id="socks-inbound">
+            <h3>A SOCKS port for apps that only speak SOCKS</h3>
+            <p class="what">Turn on a SOCKS5 (and SOCKS4a) port next to the HTTP proxy, for apps and devices that only speak SOCKS. What they send is handled exactly like the HTTP proxy&rsquo;s traffic: HTTPS is decrypted when SSL Proxying says so, every tool&rsquo;s rules apply, and the requests appear in the list tagged <code>socks</code>. Access control and the proxy password apply too. Off by default.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, SOCKS proxy; or the command palette.</dd>
+              <dt>checked</dt><dd>11 unit tests. On a running copy, curl through <code>--socks5</code>, <code>--socks5-hostname</code> and <code>--socks4a</code> was recorded with the <code>socks</code> tag, HTTPS through SOCKS5 with remote names was decrypted, and the proxy password worked over SOCKS5. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>The port is 1080 and only this Mac can use it until you tick Let other devices use it. Only CONNECT is supported. SOCKS4 has no password, so it is refused while the proxy password is on. Use remote DNS in the app: by IP address, decrypted HTTPS gets a certificate for that IP, which apps reject.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and a phone or another computer using the port over the network.</dd>
+            </dl>
+          </li>
           <li id="root-certificate">
             <h3>Your own root certificate</h3>
             <p class="what">The Root certificate tool shows the root netlens signs HTTPS with: its name, SHA-256 and SHA-1 fingerprints, key type and how long it stays valid, with a warning 30&nbsp;days before it expires. Download it as an iPhone profile, a <code>.cer</code> or a PEM file (never the private key). Make a new root, use your own (a <code>.p12</code> with its password, or a certificate and key as PEM or DER), and switch back to the previous root if something stops working.</p>
@@ -282,6 +292,16 @@
             <dl>
               <dt>open it</dt><dd>Tools, OpenAPI.</dd>
               <dt>checked</dt><dd>27 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
+            </dl>
+          </li>
+          <li id="grpc-compose">
+            <h3>Send a gRPC call by hand</h3>
+            <p class="what">Pick a method from the <code>.proto</code> files loaded in the Protobuf tool, write the message as JSON (it starts from a template with every field), add metadata, and send it over HTTP/2. Unary and server-streaming answers come back decoded, message by message, with the status, its message and the trailers. Each call also appears in the request list, tagged <code>grpc-compose</code>.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Compose gRPC; or the command palette.</dd>
+              <dt>checked</dt><dd>7 tests, including a unary call and a three-message stream over real HTTP/2 on loopback, an error status, and a TLS server with a self-signed certificate. Clicked through in a headless browser against a demo server.</dd>
+              <dt>good to know</dt><dd>Client-streaming and bidirectional methods are listed but cannot be sent yet. Calls go straight to the server, not through the other tools. An address without a scheme means plain HTTP/2; <code>https://</code> means TLS. Answers stop at 16&nbsp;MB, 1,000 messages or the time limit (30&nbsp;s by default), and what arrived is kept.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, real-world gRPC servers, and compressed answers.</dd>
             </dl>
           </li>
           <li id="changes">

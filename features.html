@@ -149,6 +149,16 @@
               <dt>good to know</dt><dd>It only reads and has no settings. A request that names no referring page joins its client&rsquo;s newest page only within 10 seconds. The load time ends with the last request started within a minute of the navigation, so polling does not stretch it. Frames count as part of their parent page. At most 500 pages are listed.</dd>
             </dl>
           </li>
+          <li id="highlight-rules">
+            <h3>Highlight rules</h3>
+            <p class="what">Colour and label rows in the request list by rule: server errors in red, one API in blue, calls slower than a second in yellow. Rules are kept in order and the first one that matches a request colours its row. A rule can look at the status, the URL, the method, the time taken, headers and the body, and the form shows how many requests in the list it would mark before you save it.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Highlight rules. From a request&rsquo;s menu: Highlight requests like this.</dd>
+              <dt>checked</dt><dd>10 unit tests. Through a running copy, rules marked live curl traffic as it arrived (a new 503 went red at once), and 3,010 requests sent 16 at a time were all marked with none missed. Clicked through in a headless browser, including scrolling all 3,010 marked rows.</dd>
+              <dt>not yet checked</dt><dd>The row colours in the real Mac window; they need Safari 16.2 or later.</dd>
+              <dt>good to know</dt><dd>Every condition a rule sets must hold. A URL pattern with a wildcard covers the whole URL, as in <code>*/users/*</code>. A request still under way is coloured by rules that need nothing from its answer, then checked again when it finishes. Rules also apply to imported and reopened requests. Six colours: red, yellow, green, blue, purple and grey. Deleting a rule can be undone for ten seconds.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

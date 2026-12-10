@@ -105,6 +105,16 @@
               <dt>not yet checked</dt><dd>A real iPhone or Android phone scanning the code and using the URL.</dd>
             </dl>
           </li>
+          <li id="devices-hub">
+            <h3>Ports and devices, in one place</h3>
+            <p class="what">One list shows every port netlens listens on: the HTTP proxy, the network port for phones and other devices, SOCKS, each reverse proxy and the PAC file. Each row gives the address, whether it is on, off or has a problem and why, and who may use it in plain words; below it, where requests leave to and whether HTTP/2 is offered. Click a row to open that part with all its settings and a way back.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Ports and devices; or the command palette.</dd>
+              <dt>checked</dt><dd>4 unit tests. A running copy on loopback ports with SOCKS and a reverse proxy switched on listed both with their real addresses; a fresh install read &ldquo;Only this Mac can use netlens&rdquo;. Each row opened its part by click and by Enter. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; ports open to a real network. HTTP versions was only opened, not tried with an HTTP/2 request.</dd>
+              <dt>good to know</dt><dd>Remote Devices, SOCKS proxy, PAC file, Proxy password, Reverse Proxy, External Proxy &amp; DNS and HTTP versions now live here as parts and leave the Tools list; their old commands and links still open them. The interface&rsquo;s own port is not listed, since it serves only this Mac&rsquo;s window.</dd>
+            </dl>
+          </li>
           <li id="socks-inbound">
             <h3>A SOCKS port for apps that only speak SOCKS</h3>
             <p class="what">Turn on a SOCKS5 (and SOCKS4a) port next to the HTTP proxy, for apps and devices that only speak SOCKS. What they send is handled exactly like the HTTP proxy&rsquo;s traffic: HTTPS is decrypted when SSL Proxying says so, every tool&rsquo;s rules apply, and every SOCKS connection appears in the list tagged <code>socks</code>, including tunnels netlens passes through without looking inside. Access control and the proxy password apply too. Off by default.</p>
@@ -473,6 +483,16 @@
               <dt>checked</dt><dd>Browser checks against a running copy with a request captured through the proxy by curl: a resend with the same answer, an edited resend with the differences coloured, and a URL that cannot be sent, explained.</dd>
               <dt>not yet checked</dt><dd>The real Mac window.</dd>
               <dt>good to know</dt><dd>&ldquo;Same answer&rdquo; means the same status, response headers and body; headers that change on every call, such as Date, are left out. Results are kept in memory until the request is removed or the list cleared.</dd>
+            </dl>
+          </li>
+          <li id="compare-hub">
+            <h3>Compare, in one place</h3>
+            <p class="what">One Compare tool for every comparison: two requests side by side, a request and the last time the same request was made, or two whole runs (a live list and a saved session) side by side. From any request, Compare with&hellip; offers its previous call or another request in one step.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Compare; a request&rsquo;s menu, Tools, Compare with&hellip;; or the command palette.</dd>
+              <dt>checked</dt><dd>A running copy with real requests to a server whose answer changed between two calls: Compare with&hellip;, Its previous call showed &ldquo;changed&rdquo; with the header and body differences; the first call showed that there was nothing before it. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Diff and Tabs and split view open here as its parts. The Changes tab of a request stays where it is.</dd>
             </dl>
           </li>
           <li id="auth">

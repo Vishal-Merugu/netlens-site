@@ -335,7 +335,7 @@
               <dt>open it</dt><dd>Select any request; Overview is the first tab.</dd>
               <dt>checked</dt><dd>Browser checks against a running copy with real requests: the five cards, a caching verdict, a timing bar, Details and More opening the right tab, the chosen tab kept after a reload, nothing overflowing at 1280&times;800 and 900&times;600.</dd>
               <dt>not yet checked</dt><dd>The real Mac window.</dd>
-              <dt>good to know</dt><dd>The tab you pick is kept for the next request of the same kind (HTTP, WebSocket, tunnel).</dd>
+              <dt>good to know</dt><dd>The tab you pick is kept for the next request of the same kind (HTTP, WebSocket, tunnel). The caching card weighs what the Cache tab weighs: a request that asked for no-store, an answer with Vary: *, an error status with no lifetime and an Age already past max-age are all said not to be stored or reused.</dd>
             </dl>
           </li>
           <li id="json-viewer">

@@ -76,6 +76,16 @@
               <dt>needs the Mac</dt><dd>Use netlens for this Mac, Trust on this Mac, and Open a ready terminal.</dd>
             </dl>
           </li>
+          <li id="phone-wizard">
+            <h3>Set up a phone, step by step</h3>
+            <p class="what">Set up a phone walks an iPhone, iPad or Android phone through four steps: let the phone connect (when it first knocks, an Allow button appears), point its Wi-Fi proxy at netlens (server and port, or the automatic proxy address as a QR code), install the certificate from a QR code of its link, and trust it. Each step ticks by itself when the phone&rsquo;s first request, and then its first decrypted HTTPS request, arrive.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Set up a phone; or the command palette.</dd>
+              <dt>checked</dt><dd>4 unit tests. A running copy with a second local address standing in for the phone: refused and shown with Allow, allowed, a request through the network port ticked step 2, and an HTTPS request ticked steps 3 and 4. Both QR codes loaded. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; a real phone scanning the codes, installing and trusting the certificate; the Settings paths named for current iOS and Android.</dd>
+              <dt>good to know</dt><dd>netlens cannot see the phone&rsquo;s settings, so Install and Trust both tick on the first decrypted HTTPS request from a device. A phone you allow is named &ldquo;Phone&rdquo; and can be renamed in Remote Devices. The automatic way sends only the PAC file&rsquo;s chosen hosts through netlens, and says so.</dd>
+            </dl>
+          </li>
           <li id="launch-helpers">
             <h3>Run a command through netlens</h3>
             <p class="what">Type the command you would normally run, such as <code>npm run dev</code>, <code>python3 app.py</code>, <code>docker run ...</code> or an Electron app like <code>/Applications/Slack.app</code>, and get the version to paste. It sends that one program's traffic through netlens and trusts its certificate. Nothing else on the Mac changes, and netlens never runs the command itself. A <code>netlens-run</code> wrapper does the same for any command.</p>
@@ -184,6 +194,16 @@
               <dt>checked</dt><dd>Browser checks over all 72 tools: group, summary and keywords. A fresh install shows only Decrypt HTTPS as on; CORS turned on through its API gets a dot, and off removes it. Clicked through in a headless browser against a running copy with a real request in it.</dd>
               <dt>good to know</dt><dd>Whether a tool is on is asked from netlens when the menu opens, at most once every 5 seconds. If the answer is an error, the tool shows no dot rather than a wrong one.</dd>
               <dt>not yet checked</dt><dd>The real Mac window.</dd>
+            </dl>
+          </li>
+          <li id="tools-panel">
+            <h3>A tools panel you can type into</h3>
+            <p class="what">The Tools button opens a panel instead of a long menu. Type what you want to do, or a tool&rsquo;s old name such as &ldquo;throttle&rdquo; or &ldquo;har&rdquo;, and the right tool comes first. The tools you used last sit on top, the rest in their groups, and a dot marks a tool that is on. Ctrl+Shift+T (Cmd+Shift+T on the Mac) opens it from anywhere.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, in the toolbar, or Cmd+Shift+T.</dd>
+              <dt>checked</dt><dd>Browser checks against a running copy with real requests: five searches ranked the right tool first, merged tools were found under their new home, the keyboard moved through every row, and nothing overflowed at 1280 by 800 or 900 by 600.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window: the shortcut, focus rings and scrolling there.</dd>
+              <dt>good to know</dt><dd>Recently used holds the last 5 tools you opened, kept in this window only. The shortcut can be changed in Keyboard shortcuts.</dd>
             </dl>
           </li>
         </ul>
@@ -404,6 +424,16 @@
               <dt>checked</dt><dd>9 unit tests, a running copy with real requests, clicked through in a headless browser.</dd>
             </dl>
           </li>
+          <li id="send-and-compare">
+            <h3>Send again and compare</h3>
+            <p class="what">The Send again tab sends the selected request again, as it was or after changing its method, URL, headers or body right there, and puts the new answer next to the original: status, time, size and type side by side with the differences marked, then the response headers and body lines that changed. The new request joins the list, and Open in Diff shows every difference.</p>
+            <dl>
+              <dt>open it</dt><dd>The Send again tab of a request, or its menu: Send again and compare.</dd>
+              <dt>checked</dt><dd>Browser checks against a running copy with a request captured through the proxy by curl: a resend with the same answer, an edited resend with the differences coloured, and a URL that cannot be sent, explained.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>&ldquo;Same answer&rdquo; means the same status, response headers and body; headers that change on every call, such as Date, are left out. Results are kept in memory until the request is removed or the list cleared.</dd>
+            </dl>
+          </li>
           <li id="auth">
             <h3>Cookie and auth inspector</h3>
             <p class="what">See every cookie your apps get and send, per domain, with plain warnings for weak flags; every JSON Web Token in the traffic, decoded, editable and re-signable with your own key; and each OAuth sign-in rebuilt step by step: sign-in page, redirect back, token exchange, and the requests that used the token.</p>
@@ -509,6 +539,16 @@
               <dt>open it</dt><dd>Tools, Rewrite.</dd>
               <dt>checked</dt><dd>14 unit tests; plain HTTP requests through a running copy were changed as the rules said.</dd>
               <dt>not yet checked</dt><dd>HTTPS traffic. The rules run after decryption, so they should apply the same way.</dd>
+            </dl>
+          </li>
+          <li id="mocks-hub">
+            <h3>Every mock in one place</h3>
+            <p class="what">One Mocks tool lists every made-up answer, from local files, typed-in answers, captured responses and an OpenAPI spec, in the order a request meets them, each with what it answers, its hits, a switch, move, edit and delete. One switch turns them all on or off, one form makes a new mock whatever it answers with, and a box tells you which mock would answer a URL and why the others would not.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Mocks; or the command palette: Which mock answers a URL.</dd>
+              <dt>checked</dt><dd>9 unit tests. Through a running copy, a typed mock, a file mock and a mock made from a captured response each answered real requests sent through the proxy with curl, and the URL test named the right one. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Local files and typed bodies are checked first, then answers and sequences, each in its own order; moving a mock moves it within its group. A new mock goes first in its group.</dd>
             </dl>
           </li>
           <li id="mock">

@@ -714,6 +714,16 @@
               <dt>good to know</dt><dd>The list is read-only: rules are edited in their own tool. A URL typed without a scheme is tested as https.</dd>
             </dl>
           </li>
+          <li id="rule-hits">
+            <h3>Rules that say what they did</h3>
+            <p class="what">Every rule counts the requests it acted on and remembers its last match. A request that rules changed has a Changed by tab with one chip per rule, in the order they acted; a chip opens the Rules list on that rule. The Rules list shows each rule&rsquo;s hits (hover for when and on what URL it last acted) and marks a rule that is on but has not acted for a week, so forgotten rules stand out.</p>
+            <dl>
+              <dt>open it</dt><dd>A request&rsquo;s Changed by tab; the Hits column in Tools, Rules; or the command palette: Show how often each rule acted.</dd>
+              <dt>checked</dt><dd>7 unit tests. Through a running copy with real requests: a rewrite rule, a block rule and a CORS host each recorded on the requests they acted on, two rules on one request in order, and the counts were the same after a restart. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and &ldquo;Unused for a week&rdquo; in the interface, which needs a week.</dd>
+              <dt>good to know</dt><dd>A rule counts once per request, whatever it did to it. Requests sent while rules are paused are not counted. Counts are saved every 30 seconds, so a crash loses at most that much.</dd>
+            </dl>
+          </li>
           <li id="active-rules">
             <h3>What is on, and pause it all</h3>
             <p class="what">A chip in the toolbar says how many tools are changing your traffic right now (&ldquo;2 rules on&rdquo;). Click it to see each one with what it does (&ldquo;Slow 3G, for every request&rdquo;), switch any of them off or back on, or open it. Pause all rules lets every request through untouched, still recorded; Resume rules puts everything back exactly as it was, because pausing changes no tool&rsquo;s settings.</p>

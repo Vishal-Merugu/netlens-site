@@ -105,6 +105,16 @@
               <dt>needs the Mac</dt><dd>After a change, the Mac trusts the new root only once you trust it again in Proxy &amp; Certificate.</dd>
             </dl>
           </li>
+          <li id="server-certificates">
+            <h3>Chosen server certificates</h3>
+            <p class="what">For the hosts you name, netlens serves a certificate you choose, with its key, instead of one it signs with its root, so apps see exactly that certificate. Use it to test a real certificate, an expired one, a wrong name, or how an app that pins its certificate behaves. The Server certificates tool lists each one with its names, issuer and expiry, and warns in words when a certificate has expired, does not name a host it is used for, or covers a host netlens does not decrypt.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Server certificates; or the command palette.</dd>
+              <dt>checked</dt><dd>12 unit tests. On a running copy, <code>openssl s_client</code> through the proxy saw the chosen certificate for one host and a netlens-signed one for another, curl verified against the chosen certificate, and switching it off applied at once. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Certificates are served as they are, whatever their dates or names: the tool warns but never refuses them. Hosts default to the names in the certificate, and <code>*.example.com</code> covers every subdomain. When several entries name a host, the first in the list wins. The list never shows a key.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, a real app that pins its certificate, and a <code>.p12</code> made by Keychain Access.</dd>
+            </dl>
+          </li>
           <li id="app-icon">
             <h3>About netlens, and its own icon</h3>
             <p class="what">The About netlens tool shows the version, the proxy address to point a program at and where the root certificate is. The app carries its own icon in the browser tab, the toolbar, the sign-in screen and, in the Mac app bundle, the Dock and Finder.</p>

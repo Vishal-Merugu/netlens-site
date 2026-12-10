@@ -488,6 +488,16 @@
               <dt>good to know</dt><dd>Requests still waiting for an answer when netlens quits are not saved.</dd>
             </dl>
           </li>
+          <li id="undo-clear">
+            <h3>Undo clear and delete</h3>
+            <p class="what">Cleared the list or deleted a request by mistake? For a minute it can be undone: a notice offers Undo, and Cmd+Z or the command &ldquo;Undo clear or delete&rdquo; do the same. Requests come back with their own ids, and saved history writes them to disk again.</p>
+            <dl>
+              <dt>open it</dt><dd>Undo in the notice after a clear or delete; Cmd+Z; or the command palette.</dd>
+              <dt>checked</dt><dd>3 unit tests. Through a running copy with real traffic, in a headless browser: Clear and Undo from the notice, delete one and Ctrl+Z, the command after a clear, and saved history holding every request again.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, where the key is Cmd+Z rather than Ctrl+Z.</dd>
+              <dt>good to know</dt><dd>Undo puts back everything removed in the last minute, not only the last removal. Removed requests are held in memory for that minute. Opening another saved session drops them. Requests dropped by the list limit or replaced by an import are not kept.</dd>
+            </dl>
+          </li>
           <li id="typegen">
             <h3>Type generation</h3>
             <p class="what">Turns a JSON body into TypeScript interfaces, Swift Codable structs or Rust serde structs. Every captured call to the same endpoint is merged, so a field that is sometimes missing comes out optional and one that is sometimes null comes out nullable. It follows the selected request.</p>

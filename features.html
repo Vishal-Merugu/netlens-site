@@ -86,7 +86,7 @@
           </li>
           <li id="socks-inbound">
             <h3>A SOCKS port for apps that only speak SOCKS</h3>
-            <p class="what">Turn on a SOCKS5 (and SOCKS4a) port next to the HTTP proxy, for apps and devices that only speak SOCKS. What they send is handled exactly like the HTTP proxy&rsquo;s traffic: HTTPS is decrypted when SSL Proxying says so, every tool&rsquo;s rules apply, and the requests appear in the list tagged <code>socks</code>. Access control and the proxy password apply too. Off by default.</p>
+            <p class="what">Turn on a SOCKS5 (and SOCKS4a) port next to the HTTP proxy, for apps and devices that only speak SOCKS. What they send is handled exactly like the HTTP proxy&rsquo;s traffic: HTTPS is decrypted when SSL Proxying says so, every tool&rsquo;s rules apply, and every SOCKS connection appears in the list tagged <code>socks</code>, including tunnels netlens passes through without looking inside. Access control and the proxy password apply too. Off by default.</p>
             <dl>
               <dt>open it</dt><dd>Tools, SOCKS proxy; or the command palette.</dd>
               <dt>checked</dt><dd>11 unit tests. On a running copy, curl through <code>--socks5</code>, <code>--socks5-hostname</code> and <code>--socks4a</code> was recorded with the <code>socks</code> tag, HTTPS through SOCKS5 with remote names was decrypted, and the proxy password worked over SOCKS5. Clicked through in a headless browser.</dd>

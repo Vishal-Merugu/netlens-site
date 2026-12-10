@@ -388,6 +388,26 @@
               <dt>good to know</dt><dd>Only an open connection can be paused, so an app that sends at once may get its first messages out first. Pings and the close never jump the queue. At most 500 messages are held per connection; after that they pass, so the app never stalls. An edited message is recorded as a new one marked &ldquo;netlens&rdquo;, next to the original. Held messages are dropped when the connection closes.</dd>
             </dl>
           </li>
+          <li id="body-editor">
+            <h3>A real body editor</h3>
+            <p class="what">Request and response bodies in Compose, breakpoints, Map Local and mocks are edited in one shared editor. JSON, XML and HTML are coloured, a line under the toolbar says whether the body is valid (and, for JSON, the line and column where it goes wrong), Format re-indents it, and Ctrl+F or &#8984;F opens find and replace.</p>
+            <dl>
+              <dt>open it</dt><dd>Any body field in Compose, a breakpoint, Map Local or Mocks. The command palette lists its keys under Body editor keys.</dd>
+              <dt>checked</dt><dd>Clicked through in a headless browser: errors named by line and column, JSON, XML and HTML formatted, find and Replace all, an edited body sent from Compose and echoed back. On a running copy, a POST paused at a breakpoint showed its body as JSON and the edit was sent on.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, where the colouring was checked for alignment in Chromium only; typing with an input method while colouring is on.</dd>
+              <dt>good to know</dt><dd>Colouring switches off past 200 KB and checking past 5 MB, with a note saying so, so large bodies stay quick. Tab moves focus rather than indenting. Find is plain text with a match-case switch, no regular expressions.</dd>
+            </dl>
+          </li>
+          <li id="request-signing">
+            <h3>Re-sign edited requests</h3>
+            <p class="what">Signed requests stop working once you change them. Add a rule with the secret key of an AWS API or a webhook, and requests you send or edit in Compose, Repeat, a collection run or at a breakpoint are signed again just before they leave, so the server still accepts them. netlens recognises AWS Signature V4 and GitHub, Stripe, Slack and Shopify webhook signatures (and an HMAC header you name), labels such requests <code>signed</code>, and the Signature tab says whether a request&rsquo;s signature is valid for your key.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Request signing; the Signature tab of a signed request.</dd>
+              <dt>checked</dt><dd>17 unit tests, including AWS&rsquo;s own published Signature V4 examples and GitHub&rsquo;s published webhook example. Through a running copy, a signed webhook was labelled and checked, and a request from Compose was signed again and checked valid. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>Real AWS services; presigned AWS URLs, which are not recognised or signed again.</dd>
+              <dt>good to know</dt><dd>By default only requests you send or stop are signed again; a rule can also sign the app&rsquo;s own. Secrets are kept in their own file, never exported and never shown beyond their last four characters. A request that fails to sign still goes out unchanged, labelled <code>not-re-signed</code>, with the reason. Uploads signed chunk by chunk are refused.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>
@@ -474,6 +494,16 @@
               <dt>checked</dt><dd>11 unit tests. Through a running copy, requests sent by curl were filtered, read and exported; Breakpoint was switched on and off with its settings kept; capture was paused and resumed; with sign-in required, a missing or wrong token got a 401 and a deleted token stopped working at once. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>The real Mac window, copying to the clipboard in particular.</dd>
               <dt>good to know</dt><dd>A token is needed only while sign-in is required. It is shown once, kept as a hash, does not expire and is deleted from the token list. A token can use the API but cannot reach accounts or make tokens. Every error is JSON with one sentence. Importing files stays in the window.</dd>
+            </dl>
+          </li>
+          <li id="cli">
+            <h3>Command-line tool</h3>
+            <p class="what"><code>netlens-cli</code> uses a running netlens from a terminal, a script or CI: list and follow requests with filters, print a request or its body, export, switch tools on and off, pause recording, and run a collection, exiting with its result. <code>netlens-cli help</code> lists everything.</p>
+            <dl>
+              <dt>open it</dt><dd>A terminal, for example <code>netlens-cli list --status 5xx</code>. Every command takes <code>--json</code>.</dd>
+              <dt>checked</dt><dd>15 tests, 5 of them starting a real netlens and running the built tool against it: list, filters, a body, a HAR export, follow, tools switched on and off, capture paused, a collection passing and failing, and a token required with sign-in on.</dd>
+              <dt>needs the Mac</dt><dd>Installing <code>netlens-cli</code> on the PATH from the app is not built yet.</dd>
+              <dt>good to know</dt><dd>Exit codes: 0 done, 1 a run failed, 2 netlens refused or could not be reached, 64 a wrong command line. <code>clear</code> needs <code>--yes</code>, so scripts never wait on a question.</dd>
             </dl>
           </li>
         </ul>

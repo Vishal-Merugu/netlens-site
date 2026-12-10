@@ -1099,6 +1099,16 @@
               <dt>not yet checked</dt><dd>The real Mac window, a real phone through SOCKS or the network port, and host names that resolve to this Mac through public DNS.</dd>
             </dl>
           </li>
+          <li id="security-3">
+            <h3>Hardened a third time: filters, pastes and paused requests</h3>
+            <p class="what">A third round of attacks, on pasted commands and dropped files, the queue of paused requests, rule hit counts, the inbox, notes and help, and the setup screens. Seven weaknesses were fixed. A filter that a hostile page could use to freeze the window for seconds per request now matches in a single pass, pasted text can no longer tie up the proxy for hours, and a breakpoint holds at most 200 paused requests, none longer than 30&nbsp;minutes, shown as a countdown.</p>
+            <dl>
+              <dt>open it</dt><dd>Nothing to open: it is always on.</dd>
+              <dt>checked</dt><dd>5 new tests, with each finding first reproduced or timed. A wildcard filter on an 8&nbsp;KB address takes under 50&nbsp;ms; before the fix it took 19&nbsp;seconds for one request.</dd>
+              <dt>good to know</dt><dd>Past 200 paused requests, matching traffic goes on rather than being refused, and the inbox says so. Wildcards keep their meaning; regular expressions typed in the Filters tool still run as typed. Rule hits keep the last address masked the way the list shows it, and none for requests that are not recorded.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and a real phone reaching the network port.</dd>
+            </dl>
+          </li>
           <li id="plans">
             <h3>Plans</h3>
             <p class="what">netlens has three plans: Free (every debugging tool, no account needed), Pro ($1 a month or $9 a year per person) and Team ($1 a seat a month or $10 a seat a year, at least two seats). Tools, Plans shows them and your plan. No payment is taken; the owner sets each account's plan.</p>

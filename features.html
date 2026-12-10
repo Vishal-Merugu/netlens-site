@@ -447,6 +447,16 @@
               <dt>good to know</dt><dd>AES-256-GCM under an Argon2id key, in a <code>.nlenc</code> file. The passphrase is at least 8 characters, typed twice and never stored; a lost one cannot be recovered. Hiding passwords, tokens and personal data before saving is off unless you turn it on. Opened requests are tagged <code>imported</code>.</dd>
             </dl>
           </li>
+          <li id="automation-api">
+            <h3>Automation API</h3>
+            <p class="what">Scripts and test runners use netlens through the routes under <code>/api/v1</code>, whose names stay the same when the app changes: list and filter requests, read a body, export, switch tools on and off, pause capture, run a collection. The page lists every route with what it does and a curl command to copy.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Automation API.</dd>
+              <dt>checked</dt><dd>11 unit tests. Through a running copy, requests sent by curl were filtered, read and exported; Breakpoint was switched on and off with its settings kept; capture was paused and resumed; with sign-in required, a missing or wrong token got a 401 and a deleted token stopped working at once. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, copying to the clipboard in particular.</dd>
+              <dt>good to know</dt><dd>A token is needed only while sign-in is required. It is shown once, kept as a hash, does not expire and is deleted from the token list. A token can use the API but cannot reach accounts or make tokens. Every error is JSON with one sentence. Importing files stays in the window.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

@@ -446,6 +446,16 @@
               <dt>not yet checked</dt><dd>Password autofill in the real Mac window.</dd>
             </dl>
           </li>
+          <li id="proxy-auth">
+            <h3>Proxy password</h3>
+            <p class="what">For when netlens is open to the network: other devices must give a user name and password to use the proxy. They get the normal proxy password prompt, and browsers remember it. Wrong attempts are listed, and a device that tries 10&nbsp;wrong ones in 5&nbsp;minutes is refused for 5&nbsp;minutes.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Proxy password. Commands to open it and to switch it off.</dd>
+              <dt>checked</dt><dd>9 unit tests and an end-to-end test through the real engine: right and wrong passwords, HTTPS tunnels, the lockout and its reset, the password stored only as a hash. Requests sent with curl through a running copy, and the tool clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>Off on a fresh install. This Mac is not asked unless you choose so, because many Mac apps cannot answer a proxy password. The proxy password a device sends is never recorded with its requests.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and a real phone&rsquo;s own password prompt.</dd>
+            </dl>
+          </li>
           <li id="plans">
             <h3>Plans</h3>
             <p class="what">netlens has three plans: Free (every debugging tool, no account needed), Pro ($1 a month or $9 a year per person) and Team ($1 a seat a month or $10 a seat a year, at least two seats). Tools, Plans shows them and your plan. No payment is taken; the owner sets each account's plan.</p>

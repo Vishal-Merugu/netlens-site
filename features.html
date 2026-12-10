@@ -437,6 +437,16 @@
               <dt>good to know</dt><dd>Folders become part of the request name (&ldquo;Users / Create user&rdquo;) and turn back into folders on export. Bearer, Basic and API key sign-in become headers; other kinds are warned about, not guessed. Secret variables are left empty on export unless you include them. Checks become a Postman test script.</dd>
             </dl>
           </li>
+          <li id="encrypted-export">
+            <h3>Encrypted export</h3>
+            <p class="what">Save every request, the ones in view or a single one as a file locked with a passphrase, so a capture that holds tokens can be sent to someone safely. Open such a file with its passphrase and the requests come back into the list.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Encrypted export; the command palette; or a request&rsquo;s menu, Export encrypted.</dd>
+              <dt>checked</dt><dd>17 unit tests. Through a running copy, three requests were exported with no header value readable in the file, opened back, a wrong passphrase refused, and a single redacted request saved to Downloads. Clicked through in a headless browser.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window; files near the 1&nbsp;GB limit.</dd>
+              <dt>good to know</dt><dd>AES-256-GCM under an Argon2id key, in a <code>.nlenc</code> file. The passphrase is at least 8 characters, typed twice and never stored; a lost one cannot be recovered. Hiding passwords, tokens and personal data before saving is off unless you turn it on. Opened requests are tagged <code>imported</code>.</dd>
+            </dl>
+          </li>
         </ul>
       </div>
     </div>

@@ -226,6 +226,16 @@
               <dt>good to know</dt><dd>Recently used holds the last 5 tools you opened, kept in this window only. The shortcut can be changed in Keyboard shortcuts.</dd>
             </dl>
           </li>
+          <li id="palette-everything">
+            <h3>One search for everything</h3>
+            <p class="what">Ctrl+K (Cmd+K on the Mac) finds everything in one list: tools by their plain name or their older one (&ldquo;map local&rdquo; finds Serve local files), Settings sections, commands with their shortcuts, the selected request&rsquo;s actions, requests by URL or host, and saved sessions, which open in a tab. A match in the title comes first, then one in another name, then one in the explanation, with what you used recently lifted.</p>
+            <dl>
+              <dt>open it</dt><dd>Ctrl+K, or Cmd+K on the Mac.</dd>
+              <dt>checked</dt><dd>2 tests of the matching, including 2,000 entries with 30 names each. In a headless browser against a running copy: searches for tools by old names, Settings sections, a saved session by name opened in a tab with Enter, a request by host; no console errors.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>The live session is not listed, since it is the list already; up to 200 saved sessions are, most recently used first.</dd>
+            </dl>
+          </li>
           <li id="plain-names">
             <h3>Tools named by what they do</h3>
             <p class="what">Tools are called by what they do: Decrypt HTTPS, Serve local files, Send to another server, Pause and edit, Slow network, Make requests fail, Block or allow hosts, Allow other devices, Recording, Alerts and more. The old names still find them: typing &ldquo;SSL proxying&rdquo; or &ldquo;Map Local&rdquo; in the tools panel or the command palette lists the renamed tool, and each tool&rsquo;s summary names the classic term.</p>
@@ -234,6 +244,17 @@
               <dt>checked</dt><dd>Browser checks against a running copy: the new titles, every title in sentence case, the palette finding a tool by its old and its new name, renamed request actions; no console errors, nothing overflowing.</dd>
               <dt>not yet checked</dt><dd>The real Mac window.</dd>
               <dt>good to know</dt><dd>Only the names changed. Commands, links, profiles and the automation API keep working as before.</dd>
+            </dl>
+          </li>
+          <li id="help-pages">
+            <h3>Help for every tool, inside the app</h3>
+            <p class="what">Every tool has a short help page: what it does, what it costs, the names that find it, related tools, whether it is on right now, and a button to open it. The &ldquo;?&rdquo; at the top of any tool, or Ctrl+/ (Cmd+/ on the Mac), opens the page for the tool on screen, with a way back. Settings has a Help section that lists every page, with a search. It works offline.</p>
+            <dl>
+              <dt>open it</dt><dd>&ldquo;?&rdquo; at the top of a tool; Ctrl+/; or Settings, Help.</dd>
+              <dt>checked</dt><dd>Browser checks against a running copy: a page opened for each of the 86 registered tools with nothing overflowing, search by plain and older names, &ldquo;?&rdquo; and Back, and the shortcut. No console errors.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and Cmd+/ there.</dd>
+              <dt>needs the Mac</dt><dd>A &ldquo;netlens Help&rdquo; item in the Mac window&rsquo;s Help menu.</dd>
+              <dt>good to know</dt><dd>A tool merged into Settings or another tool keeps its own page, marked with where it is now found.</dd>
             </dl>
           </li>
           <li id="settings-screen">
@@ -265,6 +286,16 @@
               <dt>open it</dt><dd>Tools, Search everywhere, or Command Shift F.</dd>
               <dt>checked</dt><dd>11 unit tests, a running copy searched by hand and in a headless browser.</dd>
               <dt>limits</dt><dd>Plain text, not regular expressions. Bodies are searched decompressed up to 8 MB each; a search stops after 10 seconds and says so.</dd>
+            </dl>
+          </li>
+          <li id="flow-actions-menu">
+            <h3>Every request action in one searchable menu</h3>
+            <p class="what">The Actions button on a request, or a right-click on its row, opens one menu instead of a long column. Type to find an action (&ldquo;mock&rdquo;, &ldquo;block&rdquo;, &ldquo;copy&rdquo;); the five you use most sit on top, and the rest are in sections: Send again, Make a rule, Show related, Copy and share, Analyse, and Remove.</p>
+            <dl>
+              <dt>open it</dt><dd>Actions on a request, or right-click a row.</dd>
+              <dt>checked</dt><dd>Browser checks against a running copy with real requests: opened from the button and by right-click, searched, run with Enter, closed with Escape, every action listed once, nothing overflowing at 1280&times;800 and 900&times;600.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, right-click and focus rings there.</dd>
+              <dt>good to know</dt><dd>Until you have used anything, the top five are Repeat, Edit &amp; Repeat, Copy URL, Copy as&hellip; and Mock this response. Delete and clear actions sit in a red Remove section and still ask first.</dd>
             </dl>
           </li>
           <li id="json-viewer">
@@ -320,6 +351,16 @@
               <dt>checked</dt><dd>4 route tests. Through a running copy, a good run was set aside as a named session and a bad run captured live; the session opened in a tab, kept its own search when switching, showed a saved response, and split beside live traffic, where Compare reported <code>Status 200 &rarr; 503</code>. Tabs and split survived a reload. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>The real Mac window; very large saved sessions.</dd>
               <dt>good to know</dt><dd>A fresh install has only the Live tab and behaves as before. A saved session tab is read-only. The Filters bar is shared by all tabs. The line-by-line Diff tool is offered only when both requests are in the live list.</dd>
+            </dl>
+          </li>
+          <li id="group-rows">
+            <h3>Group the request list</h3>
+            <p class="what">The Group control above the list groups requests by host, by page (each request under the last page its app loaded), by endpoint (method, host and path with ids folded, so <code>/users/1</code> and <code>/users/2</code> are one) or by app. Each group header shows its count, its errors and its total time; click it to open or close the group.</p>
+            <dl>
+              <dt>open it</dt><dd>Group, above the request list.</dd>
+              <dt>checked</dt><dd>2 unit tests. Browser checks against a running copy with real requests to two hosts: each grouping with its counts and errors, search narrowing the groups, the choice kept after a reload, and 10,000 requests grouped three ways in well under 400&nbsp;ms each.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>A fresh install shows the plain list; the choice is kept across restarts. &ldquo;Errors&rdquo; counts failed requests and statuses of 400 and above. Grouping applies to the main list, not to the second pane of the split view.</dd>
             </dl>
           </li>
           <li id="redirect-chains">
@@ -730,6 +771,16 @@
               <dt>open it</dt><dd>Tools, History.</dd>
               <dt>checked</dt><dd>13 unit tests; a running copy restarted with the same data; clicked through in a headless browser.</dd>
               <dt>good to know</dt><dd>Requests still waiting for an answer when netlens quits are not saved. Request ids keep counting up after a clear and a restart, so a script asking for requests after the last id it saw never misses new ones; ids may jump by up to a thousand after a restart.</dd>
+            </dl>
+          </li>
+          <li id="sidebar-sessions">
+            <h3>Sessions in the sidebar</h3>
+            <p class="what">The sidebar starts with a Sessions list: the live session and every saved one, with how many requests each holds, its size and when it was last used. Click a saved session to open it in a tab beside the live list; its &hellip; menu opens it as the live list, renames it or deletes it. &ldquo;+&rdquo; sets the live list aside as a saved session and starts an empty one.</p>
+            <dl>
+              <dt>open it</dt><dd>The top of the sidebar.</dd>
+              <dt>checked</dt><dd>Browser checks against a running copy with real requests: set aside, opened in a tab, renamed, deleted and undone, deleted for good, nothing wider than the sidebar, no console errors.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window, and very many saved sessions.</dd>
+              <dt>good to know</dt><dd>Deleting can be undone for eight seconds. The live session cannot be deleted here; Clear or History do that.</dd>
             </dl>
           </li>
           <li id="session-notes">

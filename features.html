@@ -650,6 +650,16 @@
               <dt>good to know</dt><dd>Requests still waiting for an answer when netlens quits are not saved. Request ids keep counting up after a clear and a restart, so a script asking for requests after the last id it saw never misses new ones; ids may jump by up to a thousand after a restart.</dd>
             </dl>
           </li>
+          <li id="session-notes">
+            <h3>Notes on a session</h3>
+            <p class="what">Give the session you are working in a name, tags and free notes (what you were testing, what you found), saved as you type and kept with the session in History. The Notes tool also gathers every comment on a request in the list, each a click away from its request. A HAR export of the session carries the name, tags and notes, and each request&rsquo;s comment on its entry.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Notes; or the command palette. Comments are added with Add comment on a request.</dd>
+              <dt>checked</dt><dd>Unit tests for keeping notes and tags on disk and for the comment in a HAR export. On a running copy, clicked through in a headless browser: the notes read back after a restart, no console errors.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Notes are plain text up to 20,000 characters; up to 20 tags of 40 characters each. Only the open session&rsquo;s notes go into a HAR export. Importing a HAR does not read its notes back into a session.</dd>
+            </dl>
+          </li>
           <li id="large-sessions">
             <h3>Long sessions</h3>
             <p class="what">Keep far more than 10,000 requests. Switch on Long sessions and the list keeps up to the number you choose (100,000 suggested, up to 1,000,000). Whole requests stay in memory up to a budget you set; older ones are written to a file in the data folder and read back when you open them, export or search. The tool shows how many requests are in the list, in memory and on disk, and how much memory and disk they take.</p>

@@ -177,6 +177,15 @@
               <dt>good to know</dt><dd>Tunnels that are not decrypted, imports and WebSocket upgrades have no timings, and say so.</dd>
             </dl>
           </li>
+          <li id="cache-inspector">
+            <h3>Cache inspector</h3>
+            <p class="what">Every response gets a Cache tab that says in plain words whether it is cached, by whom (the browser, or shared caches such as CDNs), for how long, and why. One button sends the request again with its ETag or Last-Modified to check that the server answers 304. The Cache inspector tool counts how each host's responses are cached and flags static files that are downloaded again on every visit.</p>
+            <dl>
+              <dt>open it</dt><dd>The Cache tab of a request; Tools, Cache inspector; a request's menu, Explain caching.</dd>
+              <dt>checked</dt><dd>17 unit tests. Through a running copy against a local server: 304 by ETag and by Last-Modified, a server that ignores If-None-Match, no-store with a cookie, an image without caching headers. Clicked through in a headless browser.</dd>
+              <dt>good to know</dt><dd>It only reads headers. Without max-age or Expires, the lifetime is guessed the way browsers do: a tenth of the time since Last-Modified, at most one day. The 304 check appears in the list labelled "cache check".</dd>
+            </dl>
+          </li>
           <li id="load-test">
             <h3>Mini load test</h3>
             <p class="what">Sends one captured request many times at once and shows how the server holds up: requests per second, response time percentiles, a histogram of how many answered how fast, status counts and connection errors in plain words. Stop it at any time.</p>

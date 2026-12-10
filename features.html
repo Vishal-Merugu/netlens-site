@@ -216,6 +216,15 @@
               <dt>not yet checked</dt><dd>The real Mac window.</dd>
             </dl>
           </li>
+          <li id="toolbar-tidy">
+            <h3>A calm toolbar</h3>
+            <p class="what">The toolbar keeps one order: the sidebar toggle, netlens, Recording, Clear, the filter with Filters and Views, the request count, then whatever is on, Rules on, the Inbox bell, Tools and Settings. It stays on one line at 1024&nbsp;px: when several things are on at once, such as an external proxy, held requests or a narrowed list, they fold into one &ldquo;2 on&rdquo; button whose menu lists them and opens each.</p>
+            <dl>
+              <dt>checked</dt><dd>Browser checks on a running copy: one line at 1280 and 1024&nbsp;px on a fresh install and again with two rules on and indicators showing, the fixed order, one indicator shown as itself and two folded into &ldquo;2 on&rdquo;, unfolding when one goes away.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>Reminders that Rules on already shows are no longer repeated by each tool. The palette button is gone; the palette keeps its keys, listed in Settings. The search box shrinks to 140&nbsp;px before anything wraps.</dd>
+            </dl>
+          </li>
           <li id="tools-panel">
             <h3>A tools panel you can type into</h3>
             <p class="what">The Tools button opens a panel instead of a long menu. Type what you want to do, or a tool&rsquo;s old name such as &ldquo;throttle&rdquo; or &ldquo;har&rdquo;, and the right tool comes first. The tools you used last sit on top, the rest in their groups, and a dot marks a tool that is on. Ctrl+Shift+T (Cmd+Shift+T on the Mac) opens it from anywhere.</p>
@@ -353,7 +362,7 @@
             <h3>API map</h3>
             <p class="what">Groups the requests in the list into endpoints, so <code>/users/123</code> and <code>/users/456</code> are one line, <code>/users/{id}</code>, per host, with how many requests it had, how many failed and how long it typically takes. Click an endpoint for its statuses, sizes and latest path, or to show only its requests in the list. An optional Endpoint column shows each request's pattern, and you can write your own pattern when the grouping is wrong.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, API map.</dd>
+              <dt>open it</dt><dd>Tools, Insights, API map.</dd>
               <dt>checked</dt><dd>11 unit tests, including 10,000 requests; about 50 real requests through a running copy; clicked through in a headless browser.</dd>
             </dl>
           </li>
@@ -408,7 +417,7 @@
             <h3>Pages</h3>
             <p class="what">Groups the requests in the list by the web page that made them. Each page you open in a browser shows its title, how many requests it made, their size, how many failed and how long it took to load. One click lists only that page&rsquo;s requests; a chip in the toolbar brings everything back.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, Pages. From a request&rsquo;s menu: List only its page&rsquo;s requests.</dd>
+              <dt>open it</dt><dd>Tools, Insights, Pages. From a request&rsquo;s menu: List only its page&rsquo;s requests.</dd>
               <dt>checked</dt><dd>10 unit tests. Through a running copy, with a headless Chromium using netlens as its proxy: a redirect to an HTML page with a stylesheet, a script, an image and a failing fetch became one page of 6 requests with 1 error, and a separate curl request stayed outside any page. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>Safari and apps that send no Sec-Fetch headers; single-page apps that change pages without a navigation stay one page.</dd>
               <dt>good to know</dt><dd>It only reads and has no settings. A request that names no referring page joins its client&rsquo;s newest page only within 10 seconds. The load time ends with the last request started within a minute of the navigation, so polling does not stretch it. Frames count as part of their parent page. At most 500 pages are listed.</dd>
@@ -435,11 +444,21 @@
       <div class="body">
         <h2 id="g-measure" class="s-title">Work out why it is slow or heavy</h2>
         <ul class="flist">
+          <li id="insights-hub">
+            <h3>Insights: the whole list in a few plain lines</h3>
+            <p class="what">One Insights tool for reading the list as a whole. It opens on an overview of one plain line per section, such as &ldquo;6 requests to 1 host; 2 failed (33%)&rdquo;, &ldquo;1 slow endpoint&rdquo; or &ldquo;2 secrets or personal values in clear&rdquo;, the worst first with a coloured dot, read again by itself as traffic arrives. Each line opens its section: Statistics, Timeline, Pages, API map, Performance audit, Security scan, Cache and AI calls, each unchanged.</p>
+            <dl>
+              <dt>open it</dt><dd>Tools, Insights; or the command Insights: headlines about the list. The old tool names still open their section.</dd>
+              <dt>checked</dt><dd>9 tests. On a running copy with real requests through the proxy (200s, a 404, a 500, a 1.2&nbsp;s answer): headlines appearing by themselves, worst first, each line opening its section, every section drawn without an error. Clicked through in a headless browser at 1024 and 1280&nbsp;px.</dd>
+              <dt>not yet checked</dt><dd>The real Mac window.</dd>
+              <dt>good to know</dt><dd>The headlines cover the whole capture, not only the rows the filter shows. &ldquo;Slow&rdquo; means 1&nbsp;s or more at the 95th percentile for an endpoint; one request in ten failing turns the Statistics line red. The overview reads again at most every 3&nbsp;s while it is on screen.</dd>
+            </dl>
+          </li>
           <li id="audit">
             <h3>Performance audit</h3>
             <p class="what">Looks through the captured requests for waste you can fix: text sent without compression, static files the client cannot keep, very large responses, the same call sent twice within a few seconds, and bursts of one call per item where a single call would do. Each finding says what it means, what to do, how much could be saved where that can be measured, and lists the requests behind it.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, Performance audit.</dd>
+              <dt>open it</dt><dd>Tools, Insights, Audit.</dd>
               <dt>checked</dt><dd>17 unit tests, real requests through a running copy (all five checks found what they should), clicked through in a headless browser.</dd>
               <dt>good to know</dt><dd>It runs only when you ask, and never touches traffic.</dd>
             </dl>
@@ -448,7 +467,7 @@
             <h3>Statistics</h3>
             <p class="what">Shows how many requests went through, how many failed, how much data came back and how long requests took (median, 95%, 99%, slowest), per host and over time, updating as traffic arrives. Count every captured request or only the ones the list shows, and click a host to see only it.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, Statistics. From a request's menu: Host, Statistics for this host.</dd>
+              <dt>open it</dt><dd>Tools, Insights, Statistics. From a request's menu: Host, Statistics for this host.</dd>
               <dt>checked</dt><dd>12 unit tests, including 10,000 requests in well under a second; clicked through in a headless browser.</dd>
             </dl>
           </li>
@@ -456,7 +475,7 @@
             <h3>Timing waterfall</h3>
             <p class="what">Every request shows where its time went: netlens's own tools, the DNS lookup, opening the connection, the TLS handshake, waiting for the server and downloading, with plain notes such as "sent on a connection that was already open". The Timeline tool draws every listed request on one time axis, each bar split into those phases; click a bar to open the request.</p>
             <dl>
-              <dt>open it</dt><dd>The Timing tab of a request; Tools, Timeline.</dd>
+              <dt>open it</dt><dd>The Timing tab of a request; Tools, Insights, Timeline.</dd>
               <dt>checked</dt><dd>11 tests, including timed requests to loopback servers over plain HTTP and HTTPS. Through a running copy, a server that waited 250 ms read as about 251 ms of waiting, and a reused connection showed as reused. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>HTTPS to a real internet server through a running copy.</dd>
               <dt>good to know</dt><dd>Tunnels that are not decrypted, imports and WebSocket upgrades have no timings, and say so.</dd>
@@ -486,7 +505,7 @@
             <h3>Cache inspector</h3>
             <p class="what">Every response gets a Cache tab that says in plain words whether it is cached, by whom (the browser, or shared caches such as CDNs), for how long, and why. One button sends the request again with its ETag or Last-Modified to check that the server answers 304. The Cache inspector tool counts how each host's responses are cached and flags static files that are downloaded again on every visit.</p>
             <dl>
-              <dt>open it</dt><dd>The Cache tab of a request; Tools, Cache inspector; a request's menu, Explain caching.</dd>
+              <dt>open it</dt><dd>The Cache tab of a request; Tools, Insights, Cache; a request's menu, Explain caching.</dd>
               <dt>checked</dt><dd>17 unit tests. Through a running copy against a local server: 304 by ETag and by Last-Modified, a server that ignores If-None-Match, no-store with a cookie, an image without caching headers. Clicked through in a headless browser.</dd>
               <dt>good to know</dt><dd>It only reads headers. Without max-age or Expires, the lifetime is guessed the way browsers do: a tenth of the time since Last-Modified, at most one day. The 304 check appears in the list labelled "cache check".</dd>
             </dl>
@@ -579,7 +598,7 @@
             <h3>Security and privacy scan</h3>
             <p class="what">Lists what the captured traffic gives away and where it is weak. Sensitive data: passwords, tokens, keys, card numbers, personal ID numbers, phone numbers and e-mail addresses in headers, cookies, URLs and bodies. Security issues: secrets sent over plain HTTP or put in URLs, cookies without Secure, HttpOnly or SameSite, HTTPS pages without the usual protective headers, and CORS that trusts any site with your cookies. Each line shows a harmless hint of the value, can show just its requests, and can be dismissed.</p>
             <dl>
-              <dt>open it</dt><dd>Tools, Security scan.</dd>
+              <dt>open it</dt><dd>Tools, Insights, Scan.</dd>
               <dt>checked</dt><dd>16 unit tests; real requests through a running copy, every redacted export format searched for the secrets; clicked through in a headless browser.</dd>
               <dt>good to know</dt><dd>It scans only when you open it, never the traffic as it passes. Bodies over 2 MB and binary bodies are not read, and the report says so. Requests to this machine are not flagged for plain HTTP.</dd>
             </dl>
@@ -659,7 +678,7 @@
             <h3>AI API view</h3>
             <p class="what">Calls to the Anthropic, OpenAI (Chat Completions and Responses) and Google Gemini APIs, and to services and local servers that copy them, are tagged &ldquo;ai&rdquo;. Their AI tab shows the system prompt, the conversation with tool calls and results, and the answer, put back together from a stream and updated while it is still arriving, with token counts and cost. A list of every call gives totals per model and holds the price table.</p>
             <dl>
-              <dt>open it</dt><dd>The AI tab of a tagged request; Tools, AI calls for the list and prices.</dd>
+              <dt>open it</dt><dd>The AI tab of a tagged request; Tools, Insights, AI calls for the list and prices.</dd>
               <dt>checked</dt><dd>17 unit tests, covering each format whole and streamed, a stream cut off mid-event, API errors and bodies that are not JSON. Whole, streamed and abandoned calls through a running copy to loopback stand-ins for the providers. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>Calls to the real providers over decrypted HTTPS; Gemini and the Responses API only through unit tests.</dd>
               <dt>good to know</dt><dd>The price table starts empty: netlens does not guess what providers charge. Prices are US dollars per million tokens. When an API sends no token counts, they are estimated at four characters a token and marked as estimates.</dd>

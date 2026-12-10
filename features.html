@@ -486,7 +486,7 @@
               <dt>open it</dt><dd>Tools, Network Conditions.</dd>
               <dt>checked</dt><dd>60 tests in the tool and 2 in the engine. On a running copy with 300&nbsp;ms latency and 400&nbsp;kbps down: a 50&nbsp;KB download took 1.65&nbsp;s on a new connection, a second request on the same connection 0.35&nbsp;s against 0.61&nbsp;s for the first, and switching off brought it back to milliseconds. Clicked through in a headless browser.</dd>
               <dt>not yet checked</dt><dd>The real Mac window; HTTP/2 connections carrying many requests at once.</dd>
-              <dt>good to know</dt><dd>Bandwidth is per request, not shared by all requests on a connection or a host. Requests netlens sends itself, from Compose or Repeat, are held for the same total time instead of paced byte by byte. Jitter adds between zero and its value. Presets, custom profiles, scope rules, packet loss and jitter work as before.</dd>
+              <dt>good to know</dt><dd>Bandwidth is per request, not shared by all requests on a connection or a host. Requests netlens sends itself, from Compose or Repeat, are held for the same total time instead of paced byte by byte. Jitter adds between zero and its value. The longest-wait cap bounds slow downloads and large uploads too: once a request has been held that long while its body is read, or its answer written, the rest goes at full speed. Presets, custom profiles, scope rules, packet loss and jitter work as before.</dd>
             </dl>
           </li>
           <li id="websocket-editing">
